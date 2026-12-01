@@ -18,13 +18,13 @@ Automated SMS notifications for Shopify stores via the [kwtSMS](https://www.kwts
 
 All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integrations/)
 
-> This app uses your kwtSMS account. No account yet? [Sign up for a kwtSMS account](https://www.kwtsms.com/signup).
+> This app uses your kwtSMS account. No account yet? [Sign up for a kwtSMS account](https://www.kwtsms.com/cportal/signup/?utm_source=shopify&utm_medium=readme&utm_campaign=integrations).
 
 ---
 
 ## About kwtSMS
 
-kwtSMS is a Kuwaiti SMS gateway that delivers messages to 220+ countries, with private Sender IDs and Arabic and English messages. Secure, simple to integrate, built to last. In operation since 2007. [Get started](https://www.kwtsms.com/signup/)
+kwtSMS is a Kuwaiti SMS gateway that delivers messages to 220+ countries, with private Sender IDs and Arabic and English messages. Secure, simple to integrate, built to last. In operation since 2007. [Get started](https://www.kwtsms.com/cportal/signup/?utm_source=shopify&utm_medium=readme&utm_campaign=integrations)
 
 ---
 
@@ -47,7 +47,7 @@ kwtSMS is a Kuwaiti SMS gateway that delivers messages to 220+ countries, with p
 ## Requirements
 
 - Shopify store (any plan)
-- kwtSMS account with API access ([register here](https://www.kwtsms.com/signup))
+- kwtSMS account with API access ([register here](https://www.kwtsms.com/cportal/signup/?utm_source=shopify&utm_medium=readme&utm_campaign=integrations))
 - Approved Sender ID (for production use)
 
 ## Installation
