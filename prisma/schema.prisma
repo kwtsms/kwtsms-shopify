@@ -83,7 +83,8 @@ model SmsLog {
   senderId         String   @db.VarChar(50)
   status           String   @db.VarChar(20)
   msgId            String?  @db.VarChar(100)
-  pointsCharged    Int      @default(0)
+  // 2026-12-03 22:04 +03: Int -> Float so a decimal points-charged (e.g. 1.5) is stored, not rejected (#2172)
+  pointsCharged    Float    @default(0)
   balanceAfter     Float?
   errorCode        String?  @db.VarChar(20)
   errorDescription String?  @db.VarChar(255)

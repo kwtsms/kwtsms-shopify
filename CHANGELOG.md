@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Decimal credit values (for example 1.5 credits per SMS) are now kept in the SMS log instead of failing. Upgrade step: run `npx prisma migrate deploy` (or `npx prisma db push`) once.
 - Uninstall and privacy requests from Shopify are now answered correctly when the store removed the app more than an hour after installing it.
 
 ### Added
