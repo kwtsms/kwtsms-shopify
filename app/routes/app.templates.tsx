@@ -5,6 +5,8 @@ import { authenticate } from "../shopify.server";
 import { getTemplates, saveTemplate } from "../lib/db/templates";
 import { TEMPLATE_ORDER } from "../lib/sms/templates";
 import { countPages } from "../lib/kwtsms/message";
+// 2026-12-06 08:50 +03: colour tokens, #2225
+import { T } from "../lib/admin-theme";
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
   order_created: "Order Created",
@@ -140,11 +142,11 @@ function TemplateEditor({
                 key={p}
                 style={{
                   padding: "2px 8px",
-                  background: "#f6f6f7",
-                  border: "1px solid #e1e3e5",
+                  background: T.surfaceAlt,
+                  border: `1px solid ${T.line}`,
                   borderRadius: "4px",
                   fontSize: "13px",
-                  color: "#202223",
+                  color: T.ink,
                 }}
               >
                 {`{${p}}`}
@@ -164,7 +166,7 @@ function TemplateEditor({
               width: "100%",
               padding: "8px",
               borderRadius: "4px",
-              border: "1px solid #ccc",
+              border: `1px solid ${T.fieldLineSoft}`,
               fontFamily: "inherit",
               fontSize: "14px",
               resize: "vertical",
@@ -185,7 +187,7 @@ function TemplateEditor({
               width: "100%",
               padding: "8px",
               borderRadius: "4px",
-              border: "1px solid #ccc",
+              border: `1px solid ${T.fieldLineSoft}`,
               fontFamily: "inherit",
               fontSize: "14px",
               resize: "vertical",
@@ -272,7 +274,7 @@ export default function Templates() {
                 style={{
                   width: "220px",
                   flexShrink: 0,
-                  borderRight: "1px solid #e1e3e5",
+                  borderRight: `1px solid ${T.line}`,
                   paddingRight: "0",
                 }}
               >
@@ -291,13 +293,13 @@ export default function Templates() {
                         width: "100%",
                         padding: "10px 14px",
                         border: "none",
-                        borderRight: isActive ? "3px solid #008060" : "3px solid transparent",
-                        background: isActive ? "#f1f8f5" : "transparent",
+                        borderRight: isActive ? `3px solid ${T.sel}` : "3px solid transparent",
+                        background: isActive ? T.selBg : "transparent",
                         cursor: "pointer",
                         textAlign: "left",
                         fontSize: "13px",
                         fontWeight: isActive ? 600 : 400,
-                        color: isActive ? "#004c3f" : "#202223",
+                        color: isActive ? T.selInk : T.ink,
                         lineHeight: "1.3",
                       }}
                     >
