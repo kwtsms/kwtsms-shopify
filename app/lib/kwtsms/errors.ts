@@ -31,6 +31,8 @@ const ERROR_MAP: Record<string, KwtSmsError> = {
   ERR031: { code: "ERR031", description: "Bad language detected", action: "Review message content" },
   ERR032: { code: "ERR032", description: "Spam detected", action: "Review message content and sending patterns" },
   ERR033: { code: "ERR033", description: "No active coverage", action: "Contact kwtSMS to activate coverage" },
+  // 2026-12-10 10:21 +03: ERR037 added (live 2027-01-01), #466
+  ERR037: { code: "ERR037", description: "HTTPS required: plain http is no longer accepted.", action: "Use https://www.kwtsms.com/API/ (HTTPS). Plain http is refused from 2027-01-01." },
 };
 
 export function mapError(code: string): KwtSmsError {
