@@ -3,6 +3,8 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useLoaderData, useSearchParams, useSubmit } from "react-router";
 import { authenticate } from "../shopify.server";
 import { getLogs, getLogStats, clearLogs, getTotalLogCount } from "../lib/db/logs";
+// 2026-12-06 08:50 +03: colour tokens, #2225
+import { T } from "../lib/admin-theme";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
@@ -255,7 +257,7 @@ export default function LogsPage() {
         <>
           <div style={{ marginTop: "16px" }} />
           <s-section>
-            <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 12px 0", color: "#d72c0d" }}>Danger Zone</h2>
+            <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 12px 0", color: T.danger }}>Danger Zone</h2>
             <s-paragraph>
               Permanently delete all {totalAll} SMS logs from the database. This action is irreversible and cannot be undone. All log entries, regardless of any active filters, will be removed.
             </s-paragraph>

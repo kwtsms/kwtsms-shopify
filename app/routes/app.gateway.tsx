@@ -13,6 +13,8 @@ import { isLoginPaused, LOGIN_PAUSED_MESSAGE } from "../lib/sms/login-pause";
 // 2026-11-11 16:37 +03: NOT_CONNECTED_CODE added (call refused after the login was marked unverified), task shopify-review-hotfix
 import { LOGIN_PAUSED_CODE, NOT_CONNECTED_CODE } from "../lib/sms/kwtsms-call";
 import { kwtsmsCall } from "../lib/sms/kwtsms-call.server";
+// 2026-12-06 08:50 +03: colour tokens, #2225
+import { T } from "../lib/admin-theme";
 
 interface LoaderData {
   username: string;
@@ -283,7 +285,7 @@ export default function GatewaySettings() {
                     width: "100%",
                     padding: "8px 12px",
                     fontSize: "14px",
-                    border: "1px solid #c9cdd6",
+                    border: `1px solid ${T.fieldLine}`,
                     borderRadius: "8px",
                     boxSizing: "border-box",
                     marginTop: "4px",
