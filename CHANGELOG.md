@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Clear messages for error codes ERR034 (banned proxy or VPN), ERR035 (daily international SMS limit) and ERR036 (emoji not supported).
 - Error code ERR037 (HTTPS required).
 
 ### Fixed

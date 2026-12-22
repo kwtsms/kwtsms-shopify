@@ -31,6 +31,9 @@ const ERROR_MAP: Record<string, KwtSmsError> = {
   ERR031: { code: "ERR031", description: "Bad language detected", action: "Review message content" },
   ERR032: { code: "ERR032", description: "Spam detected", action: "Review message content and sending patterns" },
   ERR033: { code: "ERR033", description: "No active coverage", action: "Contact kwtSMS to activate coverage" },
+  ERR034: { code: "ERR034", description: "Your IP is a banned proxy or VPN", action: "Send from a normal connection" },
+  ERR035: { code: "ERR035", description: "Daily international SMS limit reached", action: "Wait until the daily limit resets, or contact kwtSMS support" },
+  ERR036: { code: "ERR036", description: "Emoji are not supported", action: "Remove emoji from the message and try again" },
   // 2026-12-10 10:21 +03: ERR037 added (live 2027-01-01), #466
   ERR037: { code: "ERR037", description: "HTTPS required: plain http is no longer accepted.", action: "Use https://www.kwtsms.com/API/ (HTTPS). Plain http is refused from 2027-01-01." },
 };
