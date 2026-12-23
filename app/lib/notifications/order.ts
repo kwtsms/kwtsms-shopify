@@ -10,6 +10,7 @@ interface OrderPayload {
   cancel_reason?: string;
   payment_gateway_names?: string[];
   customer?: {
+    id?: number;
     first_name?: string;
     last_name?: string;
     phone?: string;
@@ -30,9 +31,9 @@ interface OrderPayload {
 
 function getCustomerPhone(payload: OrderPayload): string | null {
   return (
-    payload.shipping_address?.phone ??
-    payload.customer?.phone ??
-    payload.billing_address?.phone ??
+    payload.shipping_address?.phone ||
+    payload.customer?.phone ||
+    payload.billing_address?.phone ||
     null
   );
 }
@@ -65,6 +66,7 @@ export async function handleOrderCreated(
     shop,
     eventType: "order_created",
     phone,
+    customerId: payload.customer?.id,
     locale: getCustomerLocale(payload),
     templateData: {
       order_number: payload.name ?? `#${payload.order_number ?? ""}`,
@@ -90,6 +92,7 @@ export async function handleOrderPaid(
     shop,
     eventType: "order_paid",
     phone,
+    customerId: payload.customer?.id,
     locale: getCustomerLocale(payload),
     templateData: {
       order_number: payload.name ?? `#${payload.order_number ?? ""}`,
@@ -117,6 +120,7 @@ export async function handleOrderFulfilled(
     shop,
     eventType: "order_shipped",
     phone,
+    customerId: payload.customer?.id,
     locale: getCustomerLocale(payload),
     templateData: {
       order_number: payload.name ?? `#${payload.order_number ?? ""}`,
@@ -144,6 +148,7 @@ export async function handleOrderPartiallyFulfilled(
     shop,
     eventType: "order_partially_fulfilled",
     phone,
+    customerId: payload.customer?.id,
     locale: getCustomerLocale(payload),
     templateData: {
       order_number: payload.name ?? `#${payload.order_number ?? ""}`,
@@ -167,6 +172,7 @@ export async function handleOrderCancelled(
     shop,
     eventType: "order_cancelled",
     phone,
+    customerId: payload.customer?.id,
     locale: getCustomerLocale(payload),
     templateData: {
       order_number: payload.name ?? `#${payload.order_number ?? ""}`,

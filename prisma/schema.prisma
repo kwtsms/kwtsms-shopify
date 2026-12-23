@@ -79,6 +79,7 @@ model SmsLog {
   eventType        String   @db.VarChar(50)
   phone            String   @db.VarChar(50)
   recipientType    String   @default("customer") @db.VarChar(20)
+  customerId       String?  @db.VarChar(40)
   message          String   @db.Text
   senderId         String   @db.VarChar(50)
   status           String   @db.VarChar(20)
@@ -94,6 +95,7 @@ model SmsLog {
   @@index([shop])
   @@index([createdAt])
   @@index([shop, eventType])
+  @@index([shop, customerId])
 }
 
 // 2026-11-11 16:11 +03: one row per handled Shopify webhook delivery (X-Shopify-Webhook-Id), unique, kept 7 days, so a repeated

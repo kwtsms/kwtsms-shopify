@@ -1,6 +1,7 @@
 import { sendNotification, type SendResult } from "../sms/sender";
 
 interface CustomerPayload {
+  id?: number;
   phone?: string;
   first_name?: string;
   last_name?: string;
@@ -24,6 +25,7 @@ export async function handleCustomerCreated(
     shop,
     eventType: "customer_created",
     phone,
+    customerId: payload.id,
     locale: payload.locale,
     templateData: {
       customer_name: customerName,

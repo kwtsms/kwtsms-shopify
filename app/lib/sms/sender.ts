@@ -36,8 +36,11 @@ export async function send(params: {
   senderId?: string;
   testMode?: boolean;
   recipientType?: string;
+  /** Shopify customer the SMS is about, so a privacy request can find it */
+  customerId?: number;
 }): Promise<SendResult> {
   const { shop, message, eventType } = params;
+  const customerId = params.customerId ? String(params.customerId) : undefined;
 
   // ── Global toggles ──
   const smsEnabled = await getSetting(shop, "sms_enabled");
@@ -81,7 +84,7 @@ export async function send(params: {
       ? `Invalid phone number: ${invalid[0]}`
       : "No phone number provided";
     await createLog({
-      shop, eventType, phone: rawPhones[0] ?? "",
+      shop, eventType, customerId, phone: rawPhones[0] ?? "",
       recipientType, message, senderId,
       status: "failed", errorCode: "PHONE_INVALID", errorDescription: errorMsg,
     });
@@ -96,7 +99,7 @@ export async function send(params: {
     );
     if (uncovered.length === normalized.length) {
       await createLog({
-        shop, eventType, phone: normalized[0],
+        shop, eventType, customerId, phone: normalized[0],
         recipientType, message, senderId,
         status: "skipped", errorCode: "NO_COVERAGE",
         errorDescription: "No numbers in coverage area",
@@ -122,7 +125,7 @@ export async function send(params: {
     // 2026-11-11 16:37 +03: also stop when the call was refused because an earlier queued call marked the login unverified, task shopify-review-hotfix
     } else if (isAccountError(synced.error.code) || synced.error.code === NOT_CONNECTED_CODE) {
       await createLog({
-        shop, eventType, phone: normalized.join(","),
+        shop, eventType, customerId, phone: normalized.join(","),
         recipientType, message, senderId,
         status: "failed",
         errorCode: synced.error.code,
@@ -137,7 +140,7 @@ export async function send(params: {
   // 2026-11-05 18:27 +03: text was "Insufficient SMS credits. Recharge at kwtsms.com"; no recharge call to action (Shopify 1.2.1 pause), shp-strip-prices
   if (availableBalance <= 0) {
     await createLog({
-      shop, eventType, phone: normalized.join(","),
+      shop, eventType, customerId, phone: normalized.join(","),
       recipientType, message, senderId,
       status: "failed", errorCode: "ZERO_BALANCE",
       errorDescription: "Your kwtSMS account balance is too low to send this message.",
@@ -160,7 +163,7 @@ export async function send(params: {
   if (pageInfo.pages > MAX_PAGES) {
     const maxChars = pageInfo.isUnicode ? 67 * MAX_PAGES : 153 * MAX_PAGES;
     await createLog({
-      shop, eventType, phone: normalized.join(","),
+      shop, eventType, customerId, phone: normalized.join(","),
       recipientType, message: cleanedMessage, senderId,
       status: "failed", errorCode: "MSG_TOO_LONG",
       errorDescription: `Message is ${pageInfo.pages} pages (max ${MAX_PAGES}). ${pageInfo.chars} chars, limit ~${maxChars}`,
@@ -178,7 +181,7 @@ export async function send(params: {
 
   if (result.ok) {
     await createLog({
-      shop, eventType, phone: normalized.join(","),
+      shop, eventType, customerId, phone: normalized.join(","),
       recipientType, message: cleanedMessage, senderId,
       status: "sent",
       msgId: result.data["msg-id"],
@@ -202,7 +205,7 @@ export async function send(params: {
   // 2026-11-11 16:36 +03: the login is marked unverified on a login or account error inside kwtsmsCall (was here), task shopify-review-hotfix
 
   await createLog({
-    shop, eventType, phone: normalized.join(","),
+    shop, eventType, customerId, phone: normalized.join(","),
     recipientType, message: cleanedMessage, senderId,
     status: "failed",
     errorCode: result.error.code,
@@ -225,10 +228,11 @@ export async function sendNotification(params: {
   shop: string;
   eventType: string;
   phone: string;
+  customerId?: number;
   locale?: string;
   templateData: TemplateData;
 }): Promise<SendResult> {
-  const { shop, eventType, phone, locale, templateData } = params;
+  const { shop, eventType, phone, customerId, locale, templateData } = params;
 
   // Check if this event type is enabled
   const eventKey = `notify_${eventType}`;
@@ -254,14 +258,14 @@ export async function sendNotification(params: {
 
   // Send to customer
   if (recipientType === "customer" || recipientType === "both") {
-    results.push(await send({ shop, phone, message, eventType, recipientType: "customer" }));
+    results.push(await send({ shop, phone, message, eventType, recipientType: "customer", customerId }));
   }
 
   // Send to admin
   if (recipientType === "admin" || recipientType === "both") {
     const adminPhone = await getSetting(shop, "admin_phone");
     if (adminPhone) {
-      results.push(await send({ shop, phone: adminPhone, message, eventType, recipientType: "admin" }));
+      results.push(await send({ shop, phone: adminPhone, message, eventType, recipientType: "admin", customerId }));
     }
   }
 

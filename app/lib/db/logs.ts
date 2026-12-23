@@ -26,6 +26,7 @@ export async function createLog(data: {
   eventType: string;
   phone: string;
   recipientType?: string;
+  customerId?: string;
   message: string;
   senderId: string;
   status: string;
