@@ -52,7 +52,12 @@ export function normalize(phone: string, defaultCountryCode?: string): PhoneResu
 
   // Prepend default country code if number looks local (8 digits or fewer)
   // Kuwait local numbers are 8 digits, Saudi 9, UAE 9, etc.
-  if (defaultCountryCode && normalized.length <= 9 && !normalized.startsWith(defaultCountryCode)) {
+  // A local number can start with the same digits as the code (96512345).
+  if (
+    defaultCountryCode &&
+    normalized.length <= 9 &&
+    (!normalized.startsWith(defaultCountryCode) || !validatePhoneFormat(normalized).valid)
+  ) {
     normalized = defaultCountryCode + normalized;
   }
 
