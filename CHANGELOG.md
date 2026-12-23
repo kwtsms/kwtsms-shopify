@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Names in SMS are sent without links and are cut to 30 characters.
 - Uninstall and privacy requests from Shopify are now answered correctly when the store removed the app more than an hour after installing it.
 
 ### Added

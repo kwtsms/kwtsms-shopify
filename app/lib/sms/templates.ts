@@ -2,10 +2,16 @@ export interface TemplateData {
   [key: string]: string;
 }
 
+// The buyer types the name: keep links and markup out of an SMS sent under the store's Sender ID.
+export function cleanName(name: string): string {
+  const words = name.replace(/[<>/\\:.\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim();
+  return Array.from(words).slice(0, 30).join("").trim();
+}
+
 export function renderTemplate(template: string, data: TemplateData): string {
   return template.replace(/\{(\w+)\}/g, (match, key) => {
     if (key in data) {
-      return data[key];
+      return key === "customer_name" ? cleanName(data[key]) || "Customer" : data[key];
     }
     console.warn(`Template placeholder not found: ${match}`);
     return match;
