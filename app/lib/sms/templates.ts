@@ -1,10 +1,30 @@
+import { cleanMessage } from "../kwtsms/message.ts";
+
 export interface TemplateData {
   [key: string]: string;
 }
 
+// The gateway decodes entities and drops invisible characters, so undo both first: they can hide a link.
+const ENTITIES: Record<string, string> = { amp: "&", period: ".", sol: "/", bsol: "\\", colon: ":", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+function undisguise(value: string): string {
+  let text = Array.from(value).slice(0, 500).join("");
+  for (let before: string | undefined; text !== before;) {
+    before = text;
+    // The message cleaner runs after the names are filled in: what it removes must not hide a link either.
+    text = cleanMessage(text.replace(/[<>]+/g, " "))
+      .replace(/[\p{Cf}\p{So}\x80-\x9F\uFE00-\uFE0F\u20E3\u2600-\u27BF\u{1F000}-\u{1FAFF}]+/gu, "")
+      .replace(/&#(x[0-9a-f]{1,6}|[0-9]{1,7});?/gi, (all, code) => {
+        const n = /^x/i.test(code) ? parseInt(code.slice(1), 16) : Number(code);
+        return n <= 0x10ffff ? String.fromCodePoint(n) : " ";
+      })
+      .replace(/&([a-z]+);/gi, (all, name) => ENTITIES[name.toLowerCase()] ?? all);
+  }
+  return text.replace(/[\u3002\uFF0E\uFF61\u2024]/g, ".").replace(/&(?=#|[a-z][a-z0-9]*;|$)/gi, " ");
+}
+
 // The buyer types the name: keep links and markup out of an SMS sent under the store's Sender ID.
 export function cleanName(name: string): string {
-  const words = name.replace(/[<>/\\:.\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim();
+  const words = undisguise(name).replace(/[<>/\\:.;#\x00-\x1f\x7f]+/g, " ").replace(/\s+/g, " ").trim();
   return Array.from(words).slice(0, 30).join("").trim();
 }
 

@@ -9,6 +9,13 @@ test("a link in a name is not sent", () => {
   assert.equal(name("http://evil.com <b>"), "http evil com b");
 });
 
+test("entities and invisible characters cannot hide a link", () => {
+  for (const value of ["evil&#46;com", "evil&#x2e;com", "evil&amp;#46;com", "evil&amp;amp;amp;amp;amp;amp;#8203;.com", "evil&period;com", "evil\u200b.com", "evil&#4\u200b6;com", "evil\u{1F600}.com", "evil\u3002com"]) {
+    assert.equal(name(value), "evil com");
+  }
+  assert.equal(name("H&M"), "H&M");
+});
+
 test("line breaks and control characters become one space", () => {
   assert.equal(name("Ali\r\nPay\tnow\u0000"), "Ali Pay now");
 });
