@@ -155,7 +155,7 @@ export default function App() {
         <div className={styles.stat}>
           {/* 2026-11-05 04:40 +03: unsourced "99.8% Delivery Rate" replaced by the 4 Kuwait networks; ported from ops 2a037d3 (Boss approval c3643), task #900 */}
           <div className={styles.statNumber}>4</div>
-          <div className={styles.statLabel} title="Zain, Ooredoo, stc, Virgin">Kuwait Networks</div>
+          <div className={styles.statLabel} title="Zain, Ooredoo, STC, Virgin">Kuwait Networks</div>
         </div>
         {/* 2026-11-05 18:27 +03: "Forever / Credits Never Expire" and "$0 / Monthly Fee" replaced by app facts, no price or credit-terms claims (Shopify 1.2.1 pause), shp-strip-prices */}
         <div className={styles.stat}>
