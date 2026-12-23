@@ -40,6 +40,9 @@ export function normalize(phone: string, defaultCountryCode?: string): PhoneResu
   // Convert Arabic-Indic and Extended Arabic-Indic digits to Latin
   let normalized = convertArabicDigits(phone);
 
+  // A number written with + or 00 already has its country code.
+  const international = /^[^0-9]*(\+|00)/.test(normalized);
+
   // Strip all non-digit characters
   normalized = normalized.replace(/\D/g, "");
 
@@ -55,6 +58,7 @@ export function normalize(phone: string, defaultCountryCode?: string): PhoneResu
   // A local number can start with the same digits as the code (96512345).
   if (
     defaultCountryCode &&
+    !international &&
     normalized.length <= 9 &&
     (!normalized.startsWith(defaultCountryCode) || !validatePhoneFormat(normalized).valid)
   ) {
