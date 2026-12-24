@@ -86,7 +86,15 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       if (balanceResult.error.code === LOGIN_PAUSED_CODE) {
         return { intent, ok: false, error: LOGIN_PAUSED_MESSAGE } satisfies ActionData;
       }
-      return { intent, ok: false, error: "Invalid credentials. Please check your API username and password." } satisfies ActionData;
+      // a connection problem or another API refusal is not a wrong login
+      const { code, description } = balanceResult.error;
+      if (["NETWORK", "TIMEOUT", "UNKNOWN"].includes(code)) {
+        return { intent, ok: false, error: "Could not connect to kwtSMS. Your login was not checked. Try again in a minute." } satisfies ActionData;
+      }
+      return {
+        intent, ok: false,
+        error: code === "ERR003" ? "Invalid credentials. Please check your API username and password." : `Login failed. ${description}`,
+      } satisfies ActionData;
     }
 
     // 2026-11-11 16:36 +03: via kwtsmsCall ("proven": the login just worked), so any failure is still counted, task shopify-review-hotfix
