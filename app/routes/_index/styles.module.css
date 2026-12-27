@@ -16,11 +16,35 @@
   --radius: 10px;
   --shadow: 0 1px 3px rgba(0,0,0,0.05);
   --shadow-lg: 0 4px 16px rgba(0,0,0,0.07);
+  /* 2026-12-06 08:50 +03: tokens added so no rule below carries a colour literal except white on brand fills and the brand glow; #2225 */
+  --surface: #fff;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  color-scheme: light dark;
 
   background: var(--bg);
   color: var(--text);
   font-family: 'Lato', Helvetica, Arial, sans-serif;
   min-height: 100vh;
+}
+
+/* 2026-12-06 08:50 +03: public pages (landing, privacy, support, sender-id, 404) are outside the Shopify admin, so they follow the
+   device setting. The embedded admin pages do NOT (the admin has no dark mode). Text on --bg, --bg-alt, --surface >= 4.5:1, #2225 */
+@media (prefers-color-scheme: dark) {
+  .page {
+    --primary-light: #2b2212;
+    --accent-light: #17303c;
+    --green: #4cc38a;
+    --green-light: #173a2a;
+    --text: #e8e8ea;
+    --text-light: #a9b0b6;
+    --bg: #17181a;
+    --bg-alt: #1e2023;
+    --border: #34373b;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.5);
+    --surface: #1f2124;
+    --nav-bg: rgba(23, 24, 26, 0.95);
+  }
 }
 
 /* ── Nav ── */
@@ -30,7 +54,7 @@
   justify-content: space-between;
   padding: 14px 32px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--nav-bg);
   backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
@@ -81,7 +105,7 @@
   align-items: center;
   text-align: center;
   padding: 72px 24px 56px;
-  background: linear-gradient(180deg, var(--primary-light) 0%, #fff 100%);
+  background: linear-gradient(180deg, var(--primary-light) 0%, var(--bg) 100%);
 }
 
 .heroLogo {
@@ -182,7 +206,7 @@
   align-items: center;
   gap: 8px;
   padding: 14px 32px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   border: 2px solid var(--border);
   border-radius: 8px;
@@ -304,7 +328,7 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: #fff;
+  background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
@@ -636,7 +660,7 @@
 .installInput {
   flex: 1;
   padding: 14px 16px;
-  background: #fff;
+  background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 8px;
   color: var(--text);

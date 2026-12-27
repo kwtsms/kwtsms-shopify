@@ -1,5 +1,7 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
+// 2026-12-06 08:50 +03: colour tokens, #2225
+import { T } from "../lib/admin-theme";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
@@ -7,13 +9,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 const cardStyle: React.CSSProperties = {
-  border: "1px solid #e1e3e5",
+  border: `1px solid ${T.line}`,
   borderRadius: "12px",
   padding: "20px",
   display: "flex",
   flexDirection: "column",
   height: "100%",
-  background: "#fff",
+  background: T.surface,
   position: "relative",
   zIndex: 1,
 };
@@ -29,7 +31,7 @@ const headerStyle: React.CSSProperties = {
 const titleStyle: React.CSSProperties = {
   fontSize: "15px",
   fontWeight: 700,
-  color: "#202223",
+  color: T.ink,
   margin: 0,
   flex: 1,
   minWidth: 0,
@@ -37,7 +39,7 @@ const titleStyle: React.CSSProperties = {
 
 const descStyle: React.CSSProperties = {
   fontSize: "13px",
-  color: "#6d7175",
+  color: T.inkSoft,
   lineHeight: 1.5,
   margin: 0,
 };
