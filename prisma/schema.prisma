@@ -39,7 +39,7 @@ model GatewayCredentials {
   balanceAvailable    Float     @default(0)
   balancePurchased    Float     @default(0)
   balanceUpdatedAt    DateTime?
-  // 2026-11-11 16:06 +03: time of the last balance sync attempt (success or not), so a failed sync is tried at most once an hour, task shopify-review-hotfix
+  // time of the last balance sync attempt (success or not), so a failed sync is tried at most once an hour
   syncAttemptedAt     DateTime?
   credentialsVerified Boolean   @default(false)
   createdAt           DateTime  @default(now())
@@ -84,7 +84,7 @@ model SmsLog {
   senderId         String   @db.VarChar(50)
   status           String   @db.VarChar(20)
   msgId            String?  @db.VarChar(100)
-  // 2026-12-03 22:04 +03: Int -> Float so a decimal points-charged (e.g. 1.5) is stored, not rejected (#2172)
+  // Int -> Float so a decimal points-charged (e.g. 1.5) is stored, not rejected
   pointsCharged    Float    @default(0)
   balanceAfter     Float?
   errorCode        String?  @db.VarChar(20)
@@ -99,12 +99,12 @@ model SmsLog {
   @@index([shop, customerId])
 }
 
-// 2026-11-11 16:11 +03: one row per handled Shopify webhook delivery (X-Shopify-Webhook-Id), unique, kept 7 days, so a repeated
-// delivery of the same webhook does not send the SMS again, task shopify-review-hotfix
+// one row per handled Shopify webhook delivery (X-Shopify-Webhook-Id), unique, kept 7 days, so a repeated
+// delivery of the same webhook does not send the SMS again
 model WebhookDelivery {
   id        Int      @id @default(autoincrement())
-  // 2026-11-11 16:38 +03: webhookId optional; resourceKey added (sha256 of shop + topic + resource id), unique, so the same
-  // event sent again with a new delivery id is also skipped, task shopify-review-hotfix
+  // webhookId optional; resourceKey added (sha256 of shop + topic + resource id), unique, so the same
+  // event sent again with a new delivery id is also skipped
   webhookId   String?  @unique @db.VarChar(100)
   resourceKey String?  @unique @db.VarChar(64)
   shop      String   @db.VarChar(100)
@@ -114,8 +114,8 @@ model WebhookDelivery {
   @@index([createdAt])
 }
 
-// 2026-11-11 16:33 +03: one row per failed kwtSMS login or account error (any shop), kept 1 hour, shared by all app
-// processes, so logins pause for every shop after 3 failures in 60 s, task shopify-review-hotfix
+// one row per failed kwtSMS login or account error (any shop), kept 1 hour, shared by all app
+// processes, so logins pause for every shop after 3 failures in 60 s
 model KwtsmsLoginFailure {
   id        Int      @id @default(autoincrement())
   shop      String   @db.VarChar(100)

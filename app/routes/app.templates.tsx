@@ -5,7 +5,7 @@ import { authenticate } from "../shopify.server";
 import { getTemplates, saveTemplate } from "../lib/db/templates";
 import { TEMPLATE_ORDER } from "../lib/sms/templates";
 import { countPages } from "../lib/kwtsms/message";
-// 2026-12-06 08:50 +03: colour tokens, #2225
+// colour tokens
 import { T } from "../lib/admin-theme";
 
 const EVENT_TYPE_LABELS: Record<string, string> = {

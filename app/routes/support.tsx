@@ -1,15 +1,12 @@
 /*
  * FILE:      app/routes/support.tsx
- * CREATED:   2026-11-06 00:35 +03
- * TASK:      shp-fix-submit
- * AUTHOR:    M Alhassoun
  * WHAT:      Public support page at https://notify.kwtsms.com/support: how to get help with the app, what to include,
  *            response hours and an FAQ of common app questions.
- * WHY:       Shopify review (rule 1.2.1, Boss 00:33): the app's support link must not lead to www.kwtsms.com pages
+ * WHY:       Shopify review: the app's support link must not lead to www.kwtsms.com pages
  *            whose menus show prices. No prices, buy, recharge or top-up wording on this page.
  * USAGE:     Served by flatRoutes as /support; linked from the app's Help and public page footers and the listing.
  * DEPENDS:   app/components/PublicShell.tsx
- * UPDATED:   2026-11-06 00:44 +03: FAQ no longer mentions credits or balance (Shopify 1.2.1, Boss 00:39), shp-fix-submit
+ * UPDATED:   FAQ no longer mentions credits or balance
  */
 import { PublicShell, SUPPORT_EMAIL } from "../components/PublicShell";
 

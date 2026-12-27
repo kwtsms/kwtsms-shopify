@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/db/retention.ts
- * CREATED:   2026-11-06 00:20 +03
- * TASK:      shp-fix-submit
- * AUTHOR:    kwtSMS integration
  * WHAT:      Deletes SMS logs older than 90 days, at most once per 24 hours per process.
  * WHY:       The privacy page promises a 90-day log retention; no purge existed (Shopify review 1.1.4).
  * USAGE:     purgeOldLogsIfDue(db) from the daily sync path and after each log write.

@@ -31,9 +31,9 @@ export async function handleCustomerDataRequest(
   const phone = payload.customer?.phone;
   console.log("Customer data request", { shop, phone: phone ? "***" : "none" });
 
-  // 2026-11-06 00:20 +03: was "a full implementation would compile and return the data". A webhook cannot hand data to the
+  // was "a full implementation would compile and return the data". A webhook cannot hand data to the
   // customer; the request is recorded here and the merchant gets the SMS logs on request through kwtSMS support,
-  // as the privacy page now says, why (Shopify review 1.1.4), shp-fix-submit
+  // as the privacy page now says (Shopify review 1.1.4)
 }
 
 export async function handleCustomerRedact(

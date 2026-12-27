@@ -1,16 +1,16 @@
 import { KwtSmsClient, normalize, cleanMessage, countPages } from "../kwtsms";
-// 2026-11-11 16:36 +03: saveCredentials no longer used here (kwtsmsCall marks the login unverified), task shopify-review-hotfix
+// saveCredentials no longer used here (kwtsmsCall marks the login unverified)
 import { getCredentials } from "../db/credentials";
 import { getSetting } from "../db/settings";
 import { getTemplate } from "../db/templates";
 import { createLog } from "../db/logs";
 import { renderTemplate, type TemplateData } from "./templates";
 import { updateBalanceFromResponse, syncBalance } from "./balance";
-// 2026-11-11 16:06 +03: stop retrying a login that failed, task shopify-review-hotfix
+// stop retrying a login that failed
 import { isAccountError, isSyncDue } from "./account-guard";
-// 2026-11-11 16:36 +03: every kwtSMS call goes through kwtsmsCall (pause on logins after repeated failures), task shopify-review-hotfix
+// every kwtSMS call goes through kwtsmsCall (pause on logins after repeated failures)
 import { kwtsmsCall } from "./kwtsms-call.server";
-// 2026-11-11 16:37 +03: code of a call refused because the login was marked unverified, task shopify-review-hotfix
+// code of a call refused because the login was marked unverified
 import { NOT_CONNECTED_CODE } from "./kwtsms-call";
 
 export interface SendResult {
@@ -115,14 +115,14 @@ export async function send(params: {
   }
 
   // ── Sync balance if stale (>24 hours) ──
-  // 2026-11-11 16:06 +03: was "older than 24 h" only, so a failing sync ran again on every send; now also at most once an hour, and a
-  // login or account error stops the send (syncBalance marks the login unverified), task shopify-review-hotfix
+  // was "older than 24 h" only, so a failing sync ran again on every send; now also at most once an hour, and a
+  // login or account error stops the send (syncBalance marks the login unverified)
   let availableBalance = creds.balanceAvailable;
   if (isSyncDue(Date.now(), creds.balanceUpdatedAt, creds.syncAttemptedAt)) {
     const synced = await syncBalance(shop);
     if (synced.ok) {
       availableBalance = synced.data.available;
-    // 2026-11-11 16:37 +03: also stop when the call was refused because an earlier queued call marked the login unverified, task shopify-review-hotfix
+    // also stop when the call was refused because an earlier queued call marked the login unverified
     } else if (isAccountError(synced.error.code) || synced.error.code === NOT_CONNECTED_CODE) {
       await createLog({
         shop, eventType, customerId, phone: normalized.join(","),
@@ -137,7 +137,7 @@ export async function send(params: {
   }
 
   // ── Balance check (once, before sending) ──
-  // 2026-11-05 18:27 +03: text was "Insufficient SMS credits. Recharge at kwtsms.com"; no recharge call to action (Shopify 1.2.1 pause), shp-strip-prices
+  // text was "Insufficient SMS credits. Recharge at kwtsms.com"; no recharge call to action (Shopify 1.2.1 pause)
   if (availableBalance <= 0) {
     await createLog({
       shop, eventType, customerId, phone: normalized.join(","),
@@ -172,8 +172,8 @@ export async function send(params: {
   }
 
   // ── Send ──
-  // 2026-11-11 16:36 +03: via kwtsmsCall: a login or account error marks the login unverified and counts towards the pause on
-  // logins after repeated failures, task shopify-review-hotfix
+  // via kwtsmsCall: a login or account error marks the login unverified and counts towards the pause on
+  // logins after repeated failures
   const result = await kwtsmsCall(shop, "saved", () => client.send(normalized, cleanedMessage, {
     senderId,
     test: testMode,
@@ -202,7 +202,7 @@ export async function send(params: {
   }
 
   // ── Failed ──
-  // 2026-11-11 16:36 +03: the login is marked unverified on a login or account error inside kwtsmsCall (was here), task shopify-review-hotfix
+  // the login is marked unverified on a login or account error inside kwtsmsCall (was here)
 
   await createLog({
     shop, eventType, customerId, phone: normalized.join(","),

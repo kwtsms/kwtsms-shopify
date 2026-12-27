@@ -1,9 +1,9 @@
 import type { LoaderFunctionArgs } from "react-router";
-// 2026-11-06 00:20 +03: dropped Form, useLoaderData and login, the shop-domain install form is gone, why (Shopify review 2.3.1), shp-fix-submit
+// dropped Form, useLoaderData and login, the shop-domain install form is gone (Shopify review 2.3.1)
 import { redirect } from "react-router";
 
 import styles from "./styles.module.css";
-// 2026-11-06 00:42 +03: shared public footer, why (Shopify review, Boss 00:33), shp-fix-submit
+// shared public footer, why
 import { PublicFooter } from "../../components/PublicShell";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -13,7 +13,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     throw redirect(`/app?${url.searchParams.toString()}`);
   }
 
-  // 2026-11-06 00:20 +03: no showForm flag, the landing page no longer offers a shop-domain install form, why (Shopify review 2.3.1), shp-fix-submit
+  // no showForm flag, the landing page no longer offers a shop-domain install form (Shopify review 2.3.1)
   return null;
 };
 
@@ -78,7 +78,7 @@ export default function App() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              {/* 2026-11-05 18:27 +03: "Install Free" renamed, no free or price claims (Shopify 1.2.1 pause), shp-strip-prices */}
+              {/* "Install Free" renamed, no free or price claims (Shopify 1.2.1 pause) */}
               Install App
             </a>
           </li>
@@ -95,7 +95,7 @@ export default function App() {
 
         <div className={styles.badge}>
           <span className={styles.badgeDot} />
-          {/* 2026-11-05 18:27 +03: badge was "Free on Shopify App Store", no free or price claims (Shopify 1.2.1 pause), shp-strip-prices */}
+          {/* badge was "Free on Shopify App Store", no free or price claims (Shopify 1.2.1 pause) */}
           Uses your kwtSMS account
         </div>
 
@@ -121,27 +121,27 @@ export default function App() {
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            {/* 2026-11-05 18:27 +03: was "Install Free", no free or price claims (Shopify 1.2.1 pause), shp-strip-prices */}
+            {/* was "Install Free", no free or price claims (Shopify 1.2.1 pause) */}
             Install App &rarr;
           </a>
-          {/* 2026-11-06 00:42 +03: was "About kwtSMS" to the www.kwtsms.com home page (menu shows prices), now the app's own support page, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+          {/* was "About kwtSMS" to the www.kwtsms.com home page (menu shows prices), now the app's own support page, why */}
           <a href="/support" className={styles.btnSecondary}>
             Get Support
           </a>
         </div>
 
-        {/* 2026-11-05 18:27 +03: "100% Free app. Pay-as-you-go SMS. No contracts." removed, Shopify paused the app under 1.2.1 for priced claims; now points to the merchant's kwtSMS account and signup, shp-strip-prices */}
+        {/* "100% Free app. Pay-as-you-go SMS. No contracts." removed, Shopify paused the app under 1.2.1 for priced claims; now points to the merchant's kwtSMS account and signup */}
         <p className={styles.priceTag}>
           <strong>Uses your kwtSMS account.</strong>{" "}
           No account yet?{" "}
-          {/* 2026-11-06 00:42 +03: neutral signup label, why (Shopify review, Boss 00:33), shp-fix-submit */}
+          {/* neutral signup label, why */}
           <a href="https://www.kwtsms.com/signup" target="_blank" rel="noopener noreferrer">
             Create a kwtSMS account
           </a>
           .
           <br />
           Use your own private Sender ID so customers see your brand name, not a random name or number.{" "}
-          {/* 2026-11-06 00:42 +03: points to the app's own Sender ID page, why (Shopify review, Boss 00:33), shp-fix-submit */}
+          {/* points to the app's own Sender ID page, why */}
           <a href="/sender-id">About Sender IDs</a>.
         </p>
       </section>
@@ -153,11 +153,11 @@ export default function App() {
           <div className={styles.statLabel}>Established Since 2007</div>
         </div>
         <div className={styles.stat}>
-          {/* 2026-11-05 04:40 +03: unsourced "99.8% Delivery Rate" replaced by the 4 Kuwait networks; ported from ops 2a037d3 (Boss approval c3643), task #900 */}
+          {/* unsourced "99.8% Delivery Rate" replaced by the 4 Kuwait networks; ported from ops 2a037d3 */}
           <div className={styles.statNumber}>4</div>
           <div className={styles.statLabel} title="Zain, Ooredoo, STC, Virgin">Kuwait Networks</div>
         </div>
-        {/* 2026-11-05 18:27 +03: "Forever / Credits Never Expire" and "$0 / Monthly Fee" replaced by app facts, no price or credit-terms claims (Shopify 1.2.1 pause), shp-strip-prices */}
+        {/* "Forever / Credits Never Expire" and "$0 / Monthly Fee" replaced by app facts, no price or credit-terms claims (Shopify 1.2.1 pause) */}
         <div className={styles.stat}>
           <div className={styles.statNumber}>6</div>
           <div className={styles.statLabel}>SMS Events</div>
@@ -226,7 +226,7 @@ export default function App() {
               <div className={styles.featureIcon}>&#9783;</div>
               <h3 className={styles.featureTitle}>Detailed SMS Logs</h3>
             </div>
-            {/* 2026-11-05 18:27 +03: "cost tracking" now "credits used" (the logs page shows Credits Used), no cost wording (Shopify 1.2.1 pause), shp-strip-prices */}
+            {/* "cost tracking" now "credits used" (the logs page shows Credits Used), no cost wording (Shopify 1.2.1 pause) */}
             <p className={styles.featureDesc}>
               Complete send history with delivery status, error codes, credits
               used, and filters by event type or phone.
@@ -377,7 +377,7 @@ export default function App() {
           <div className={styles.step}>
             <div className={styles.stepNumber}>1</div>
             <h3 className={styles.stepTitle}>Install the App</h3>
-            {/* 2026-11-06 00:20 +03: "No payment required" removed, neutral wording, why (Shopify review 1.2.1), shp-fix-submit */}
+            {/* "No payment required" removed, neutral wording (Shopify review 1.2.1) */}
             <p className={styles.stepDesc}>
               Find kwtSMS in the Shopify App Store and click Install. Uses
               your kwtSMS account.
@@ -479,8 +479,8 @@ export default function App() {
       {/* ── Install CTA ── */}
       <section className={styles.install} id="install">
         <h2 className={styles.installTitle}>Ready to connect your store?</h2>
-        {/* 2026-11-05 18:27 +03: "It's free." removed, the app sends through the merchant's kwtSMS account (Shopify 1.2.1 pause), shp-strip-prices */}
-        {/* 2026-11-06 00:20 +03: shop-domain install form removed, installs start from the Shopify App Store only, why (Shopify review 2.3.1), shp-fix-submit */}
+        {/* "It's free." removed, the app sends through the merchant's kwtSMS account (Shopify 1.2.1 pause) */}
+        {/* shop-domain install form removed, installs start from the Shopify App Store only (Shopify review 2.3.1) */}
         <p className={styles.installSub}>
           Install kwtSMS from the Shopify App Store. It uses your kwtSMS
           account to send SMS.
@@ -488,7 +488,7 @@ export default function App() {
       </section>
 
       {/* ── Footer ── */}
-      {/* 2026-11-06 00:42 +03: shared footer, links to /support, /sender-id and /privacy only (was www.kwtsms.com home and /#contact), why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+      {/* shared footer, links to /support, /sender-id and /privacy only (was www.kwtsms.com home and /#contact), why */}
       <PublicFooter />
     </div>
   );

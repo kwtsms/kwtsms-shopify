@@ -1,11 +1,8 @@
 /*
  * FILE:      app/routes/sender-id.tsx
- * CREATED:   2026-11-06 00:35 +03
- * TASK:      shp-fix-submit
- * AUTHOR:    M Alhassoun
  * WHAT:      Public Sender ID page at https://notify.kwtsms.com/sender-id: what a Sender ID is, the default sender,
  *            how to request a company Sender ID through the kwtSMS account and where it shows in the app.
- * WHY:       Shopify review (rule 1.2.1, Boss 00:33): replaces links to www.kwtsms.com Sender ID pages that show
+ * WHY:       Shopify review: replaces links to www.kwtsms.com Sender ID pages that show
  *            prices and buy buttons. Neutral wording, no prices or fees.
  * USAGE:     Served by flatRoutes as /sender-id; linked from the app's Gateway and Help pages and the public footers.
  * DEPENDS:   app/components/PublicShell.tsx

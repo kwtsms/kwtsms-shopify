@@ -5,15 +5,15 @@ import { authenticate } from "../shopify.server";
 import { getCredentials, saveCredentials, clearCredentials } from "../lib/db/credentials";
 import { KwtSmsClient, COUNTRY_NAMES } from "../lib/kwtsms";
 import { send } from "../lib/sms/sender";
-// 2026-11-11 16:06 +03: limit login attempts per shop and stop retrying a login that failed, task shopify-review-hotfix
+// limit login attempts per shop and stop retrying a login that failed
 import { isAccountError, loginThrottle } from "../lib/sms/account-guard";
-// 2026-11-11 16:36 +03: app-wide pause on logins after repeated failures, task shopify-review-hotfix
+// app-wide pause on logins after repeated failures
 import db from "../db.server";
 import { isLoginPaused, LOGIN_PAUSED_MESSAGE } from "../lib/sms/login-pause";
-// 2026-11-11 16:37 +03: NOT_CONNECTED_CODE added (call refused after the login was marked unverified), task shopify-review-hotfix
+// NOT_CONNECTED_CODE added (call refused after the login was marked unverified)
 import { LOGIN_PAUSED_CODE, NOT_CONNECTED_CODE } from "../lib/sms/kwtsms-call";
 import { kwtsmsCall } from "../lib/sms/kwtsms-call.server";
-// 2026-12-06 08:50 +03: colour tokens, #2225
+// colour tokens
 import { T } from "../lib/admin-theme";
 
 interface LoaderData {
@@ -64,10 +64,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       return { intent, ok: false, error: "Username and password are required." } satisfies ActionData;
     }
 
-    // 2026-11-11 16:06 +03: at most 5 login attempts per shop in 10 minutes; the kwtSMS server stops answering an address after
-    // repeated failed logins, and every shop shares this server's address, task shopify-review-hotfix
-    // 2026-11-11 16:36 +03: app-wide pause on logins after repeated failures (all shops), checked before the per-shop limit so a
-    // paused try does not use up the shop's attempts, task shopify-review-hotfix
+    // at most 5 login attempts per shop in 10 minutes; the kwtSMS server stops answering an address after
+    // repeated failed logins, and every shop shares this server's address
+    // app-wide pause on logins after repeated failures (all shops), checked before the per-shop limit so a
+    // paused try does not use up the shop's attempts
     if ((await isLoginPaused(db)).paused) {
       return { intent, ok: false, error: LOGIN_PAUSED_MESSAGE } satisfies ActionData;
     }
@@ -82,7 +82,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     }
 
     const client = new KwtSmsClient({ username, password });
-    // 2026-11-11 16:36 +03: via kwtsmsCall: refused while logins are paused, a failed login is counted, task shopify-review-hotfix
+    // via kwtsmsCall: refused while logins are paused, a failed login is counted
     const balanceResult = await kwtsmsCall(shop, "new", () => client.balance());
     if (!balanceResult.ok) {
       if (balanceResult.error.code === LOGIN_PAUSED_CODE) {
@@ -99,7 +99,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       } satisfies ActionData;
     }
 
-    // 2026-11-11 16:36 +03: via kwtsmsCall ("proven": the login just worked), so any failure is still counted, task shopify-review-hotfix
+    // via kwtsmsCall ("proven": the login just worked), so any failure is still counted
     const senderResult = await kwtsmsCall(shop, "proven", () => client.senderIds());
     const senderIds = senderResult.ok ? senderResult.data.senderid : [];
 
@@ -133,23 +133,23 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     if (!creds?.username || !creds?.password) {
       return { intent, ok: false, error: "Credentials not configured." } satisfies ActionData;
     }
-    // 2026-11-11 16:06 +03: a login marked unverified is not used again until the merchant logs in, task shopify-review-hotfix
+    // a login marked unverified is not used again until the merchant logs in
     if (!creds.credentialsVerified) {
       return { intent, ok: false, error: "Gateway not connected. Log in again with your API username and password." } satisfies ActionData;
     }
     const client = new KwtSmsClient({ username: creds.username, password: creds.password });
-    // 2026-11-11 16:06 +03: was three calls at once; balance first, and stop on a login or account error, task shopify-review-hotfix
-    // 2026-11-11 16:36 +03: via kwtsmsCall, which marks the login unverified on a login or account error (was done here) and
-    // counts it towards the pause on logins after repeated failures, task shopify-review-hotfix
+    // was three calls at once; balance first, and stop on a login or account error
+    // via kwtsmsCall, which marks the login unverified on a login or account error (was done here) and
+    // counts it towards the pause on logins after repeated failures
     const balanceResult = await kwtsmsCall(shop, "saved", () => client.balance());
     if (!balanceResult.ok) {
-      // 2026-11-11 16:37 +03: also when refused because the login was marked unverified meanwhile, task shopify-review-hotfix
+      // also when refused because the login was marked unverified meanwhile
       if (isAccountError(balanceResult.error.code) || balanceResult.error.code === NOT_CONNECTED_CODE) {
         return { intent, ok: false, error: `Reload failed: ${balanceResult.error.description}. Log in again with your API username and password.`, credentialsVerified: false } satisfies ActionData;
       }
       return { intent, ok: false, error: `Reload failed: ${balanceResult.error.description}` } satisfies ActionData;
     }
-    // 2026-11-11 16:36 +03: via kwtsmsCall so a failed login here is counted too, task shopify-review-hotfix
+    // via kwtsmsCall so a failed login here is counted too
     const senderResult = await kwtsmsCall(shop, "saved", () => client.senderIds());
     const coverageResult = await kwtsmsCall(shop, "saved", () => client.coverage());
     const senderIds = senderResult.ok ? senderResult.data.senderid : [];
@@ -237,7 +237,7 @@ export default function GatewaySettings() {
       setPassword("");
       setSenderId("");
     }
-    // 2026-11-11 16:06 +03: reload found the login no longer works: show the login form again, task shopify-review-hotfix
+    // reload found the login no longer works: show the login form again
     if (actionData.intent === "reload" && actionData.credentialsVerified === false) {
       setCredentialsVerified(false);
     }
@@ -334,7 +334,7 @@ export default function GatewaySettings() {
               </s-paragraph>
               <div style={{ textAlign: "right" }}>
                 <s-text>
-                  {/* 2026-11-06 00:45 +03: neutral login label (was "kwtSMS dashboard"), why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+                  {/* neutral login label (was "kwtSMS dashboard"), why */}
                   * To add more countries,{" "}
                   <s-link href="https://www.kwtsms.com/login" target="_blank">
                     log in to kwtSMS
@@ -369,9 +369,9 @@ export default function GatewaySettings() {
                 <s-text>No sender IDs available. Contact kwtSMS to register a sender ID.</s-text>
               )}
               <div style={{ textAlign: "right" }}>
-                {/* 2026-11-05 18:27 +03: "To buy a private Sender ID" now "To request", no buy call to action (Shopify 1.2.1 pause), shp-strip-prices */}
+                {/* "To buy a private Sender ID" now "To request", no buy call to action (Shopify 1.2.1 pause) */}
                 <s-text>
-                  {/* 2026-11-06 00:45 +03: request steps on the app's own /sender-id page, login label neutral, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+                  {/* request steps on the app's own /sender-id page, login label neutral, why */}
                   * To request a private Sender ID, see{" "}
                   <s-link href="https://notify.kwtsms.com/sender-id" target="_blank">
                     Sender ID help
@@ -405,7 +405,7 @@ export default function GatewaySettings() {
                 autocomplete="off"
               />
               <div style={{ textAlign: "right" }}>
-                {/* 2026-11-05 11:12 +03: examples use the placeholders XXXXXXXX and 965XXXXXXXX, the old sample mobile number belongs to a real person, int-testnumber */}
+                {/* examples use the placeholders XXXXXXXX and 965XXXXXXXX, the old sample mobile number belongs to a real person, int-testnumber */}
                 <s-text>Enter one or multiple numbers separated by commas, e.g. XXXXXXXX, 965XXXXXXXX</s-text>
               </div>
               <s-text-field

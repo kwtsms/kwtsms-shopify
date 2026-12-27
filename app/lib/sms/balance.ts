@@ -1,7 +1,7 @@
 import { KwtSmsClient, type Result, type BalanceResponse } from "../kwtsms";
 import { getCredentials, saveCredentials } from "../db/credentials";
-// 2026-11-11 16:36 +03: was isAccountError from account-guard; the call now goes through kwtsmsCall, which counts a failed login
-// towards the app-wide pause and marks the login unverified, task shopify-review-hotfix
+// was isAccountError from account-guard; the call now goes through kwtsmsCall, which counts a failed login
+// towards the app-wide pause and marks the login unverified
 import { kwtsmsCall } from "./kwtsms-call.server";
 
 export async function updateBalanceFromResponse(
@@ -26,7 +26,7 @@ export async function syncBalance(
     };
   }
 
-  // 2026-11-11 16:06 +03: record the attempt first, so a failed sync is not tried again on every send for an hour, task shopify-review-hotfix
+  // record the attempt first, so a failed sync is not tried again on every send for an hour
   await saveCredentials(shop, { syncAttemptedAt: new Date() });
 
   const client = new KwtSmsClient({
@@ -34,8 +34,8 @@ export async function syncBalance(
     password: creds.password,
   });
 
-  // 2026-11-11 16:36 +03: via kwtsmsCall: a login or account error marks the login unverified (as before) and counts towards the
-  // pause on logins after repeated failures, task shopify-review-hotfix
+  // via kwtsmsCall: a login or account error marks the login unverified (as before) and counts towards the
+  // pause on logins after repeated failures
   const result = await kwtsmsCall(shop, "saved", () => client.balance());
   if (result.ok) {
     await saveCredentials(shop, {

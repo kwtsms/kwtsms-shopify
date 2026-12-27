@@ -3,7 +3,7 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useLoaderData, useSearchParams, useSubmit } from "react-router";
 import { authenticate } from "../shopify.server";
 import { getLogs, getLogStats, clearLogs, getTotalLogCount } from "../lib/db/logs";
-// 2026-12-06 08:50 +03: colour tokens, #2225
+// colour tokens
 import { T } from "../lib/admin-theme";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {

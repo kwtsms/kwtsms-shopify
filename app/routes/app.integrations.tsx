@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-// 2026-12-06 08:50 +03: colour tokens, #2225
+// colour tokens
 import { T } from "../lib/admin-theme";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -63,7 +63,7 @@ export default function IntegrationsPage() {
           </p>
         </div>
 
-        {/* 2026-11-06 00:49 +03: "Coming Soon" cards removed: unreleased features in the app read as unfinished to App Store review (Boss 00:39), shp-fix-submit */}
+        {/* "Coming Soon" cards removed: unreleased features in the app read as unfinished to App Store review */}
       </div>
     </s-page>
   );

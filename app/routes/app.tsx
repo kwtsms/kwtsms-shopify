@@ -18,7 +18,7 @@ import { getCredentials } from "../lib/db/credentials";
 import { seedDefaultTemplates } from "../lib/db/templates";
 import { syncShopIfStale } from "../lib/jobs/sync";
 import { getTodaySentCount } from "../lib/db/logs";
-// 2026-12-06 08:50 +03: colour tokens, #2225
+// colour tokens
 import { ADMIN_TOKENS_CSS, T } from "../lib/admin-theme";
 
 export interface AppStatus {
@@ -58,7 +58,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 function StatusBar({ status }: { status: AppStatus }) {
-  // 2026-12-06 08:50 +03: tokens instead of literals, #2225
+  // tokens instead of literals
   const green = T.pillOkBg;
   const greenDot = T.pillOkDot;
   const red = T.pillBadBg;
@@ -176,7 +176,7 @@ function StatusBar({ status }: { status: AppStatus }) {
           textDecoration: "none",
         }}
       >
-        {/* 2026-11-06 00:45 +03: neutral login label (was "kwtSMS Dashboard"), why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+        {/* neutral login label (was "kwtSMS Dashboard"), why */}
         Log in to kwtSMS ↗
       </a>
     </div>
@@ -188,7 +188,7 @@ export default function App() {
 
   return (
     <AppProvider embedded apiKey={apiKey}>
-      {/* 2026-12-06 08:50 +03: defines the --kwt-* light tokens, #2225 */}
+      {/* defines the --kwt-* light tokens */}
       <style>{ADMIN_TOKENS_CSS}</style>
       <s-app-nav>
         <s-link href="/app">Settings</s-link>

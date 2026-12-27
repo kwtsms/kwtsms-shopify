@@ -19,7 +19,7 @@ export async function saveCredentials(
     balanceAvailable?: number;
     balancePurchased?: number;
     credentialsVerified?: boolean;
-    // 2026-11-11 16:06 +03: last sync attempt time, to retry a failed sync at most once an hour, task shopify-review-hotfix
+    // last sync attempt time, to retry a failed sync at most once an hour
     syncAttemptedAt?: Date;
   },
 ) {

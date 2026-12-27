@@ -1,10 +1,7 @@
 /*
  * FILE:      app/components/PublicShell.tsx
- * CREATED:   2026-11-06 00:35 +03
- * TASK:      shp-fix-submit
- * AUTHOR:    M Alhassoun
  * WHAT:      Shared nav, article column and footer for the app's public pages (/support, /sender-id, /privacy).
- * WHY:       Shopify review (rule 1.2.1, Boss 00:33): merchants and reviewers stay on notify.kwtsms.com instead of
+ * WHY:       Shopify review: merchants and reviewers stay on notify.kwtsms.com instead of
  *            www.kwtsms.com pages whose menus show prices; one footer with /support, /sender-id and /privacy only.
  * USAGE:     <PublicShell title="Support" updated="November 6, 2026">...page content...</PublicShell>
  * DEPENDS:   app/routes/_index/styles.module.css (landing page styles), public/kwtsms-logo-nav.png
@@ -13,10 +10,10 @@ import type { ReactNode } from "react";
 
 import styles from "../routes/_index/styles.module.css";
 
-// 2026-11-06 00:35 +03: support e-mail shown on every public page, why (Shopify review, Boss 00:33), shp-fix-submit
+// support e-mail shown on every public page, why
 export const SUPPORT_EMAIL = "support@kwtsms.com";
 
-// 2026-11-06 00:35 +03: the only footer links of the public pages, why (Shopify review, Boss 00:33), shp-fix-submit
+// the only footer links of the public pages, why
 export function PublicFooter() {
   return (
     <footer className={styles.footer}>
@@ -33,7 +30,7 @@ export function PublicFooter() {
   );
 }
 
-// 2026-11-06 00:35 +03: one layout for /support, /sender-id and /privacy, why (Shopify review, Boss 00:33), shp-fix-submit
+// one layout for /support, /sender-id and /privacy, why
 export function PublicShell({
   title,
   updated,

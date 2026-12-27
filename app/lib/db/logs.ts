@@ -1,6 +1,6 @@
 import db from "../../db.server";
 import { maskPhone } from "../kwtsms/phone";
-// 2026-11-06 00:20 +03: 90-day SMS log purge on log write, why (Shopify review 1.1.4), shp-fix-submit
+// 90-day SMS log purge on log write (Shopify review 1.1.4)
 import { purgeOldLogsIfDue } from "./retention";
 
 export interface LogFilters {
@@ -39,7 +39,7 @@ export async function createLog(data: {
   testMode?: boolean;
 }) {
   const log = await db.smsLog.create({ data });
-  // 2026-11-06 00:20 +03: also purge on write, for shops whose admin is never opened; throttled to once a day, never blocks the send, why (Shopify review 1.1.4), shp-fix-submit
+  // also purge on write, for shops whose admin is never opened; throttled to once a day, never blocks the send (Shopify review 1.1.4)
   purgeOldLogsIfDue(db).catch((err) => {
     console.error("[retention] Purge failed:", err);
   });

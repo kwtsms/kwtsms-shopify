@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/webhooks/once.test.ts
- * CREATED:   2026-11-11 16:11 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      Unit tests for once.ts: a webhook delivery id is handled once, also when two copies arrive at the
  *            same time; ids older than 7 days are deleted; the SMS work does not hold up the response.
  * WHY:       Proves a repeated Shopify webhook delivery does not send the same SMS again.
@@ -24,7 +21,7 @@ const DAY = 24 * 60 * 60 * 1000;
 /**
  * Behaves like a table with unique keys on webhookId and resourceKey (both nullable, NULLs never clash): a second
  * insert with the same value in either fails with P2002.
- * 2026-11-11 16:38 +03: resourceKey added, rows keyed by webhookId or by the resource key, task shopify-review-hotfix
+ * resourceKey added, rows keyed by webhookId or by the resource key
  */
 function memoryStore() {
   const rows = new Map<string, { resourceKey: string | null; shop: string; topic: string; createdAt: Date }>();
@@ -89,7 +86,7 @@ test("no delivery id, or a database error: handled as before", async () => {
   assert.equal(await claimWebhook(broken, "wh-3", "a.myshopify.com", "ORDERS_PAID"), true);
 });
 
-// 2026-11-11 16:38 +03: now is the 6th argument (payload is 5th), task shopify-review-hotfix
+// now is the 6th argument (payload is 5th)
 test("ids older than 7 days are deleted, at most once an hour", async () => {
   const m = memoryStore();
   const t0 = new Date("2026-11-01T12:00:00Z");
@@ -112,7 +109,7 @@ test("the SMS work runs after the caller returns and its error is caught", async
   const order: string[] = [];
   let release!: () => void;
   const gate = new Promise<void>((r) => { release = r; });
-  // 2026-11-11 16:39 +03: delivery id argument added, task shopify-review-hotfix
+  // delivery id argument added
   const done = runAfterResponse("ORDERS_CREATE", "a.myshopify.com", "wh-1", async () => {
     await gate;
     order.push("work");
@@ -124,7 +121,7 @@ test("the SMS work runs after the caller returns and its error is caught", async
   assert.deepEqual(order, ["response", "work"]);
 });
 
-// 2026-11-11 16:38 +03: second key, topic + resource id from the body, task shopify-review-hotfix
+// second key, topic + resource id from the body
 test("same order event again with a new delivery id: skipped", async () => {
   const { store } = memoryStore();
   const order = { id: 5551234, updated_at: "2026-11-11T12:00:00+03:00" };
@@ -171,7 +168,7 @@ test("no delivery id but a resource id: the resource key alone skips the copy", 
   assert.equal(await claimWebhook(store, undefined, "a.myshopify.com", "ORDERS_PAID", { id: 9 }), false);
 });
 
-// 2026-11-11 16:39 +03: started and done/failed log lines, without phone numbers or message text, task shopify-review-hotfix
+// started and done/failed log lines, without phone numbers or message text
 test("started and done/failed lines are logged, with no phone number or message text", async (t) => {
   const lines: string[] = [];
   t.mock.method(console, "log", (...a: unknown[]) => { lines.push(a.map(String).join(" ")); });

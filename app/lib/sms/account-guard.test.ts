@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/sms/account-guard.test.ts
- * CREATED:   2026-11-11 16:06 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      Unit tests for account-guard.ts: account error codes, sync due rule, ordered sync that stops after a
  *            login error, and the per-shop login attempt limit.
  * WHY:       Proves a login that failed is not retried on every order and that Gateway logins are limited.

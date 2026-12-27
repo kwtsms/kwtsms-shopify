@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/db/sms-log-schema.test.ts
- * CREATED:   2026-12-03 22:04 +03
- * TASK:      #2172
- * AUTHOR:    kwtSMS integration
  * WHAT:      Offline check that SmsLog credit columns are Float in the Prisma schema.
  * WHY:       The kwtSMS API may return decimal credits (1.5); an Int column makes Prisma reject the log row.
  * USAGE:     npm test
