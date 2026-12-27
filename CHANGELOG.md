@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Names in SMS are sent without links and are cut to 30 characters.
-- Decimal credits, for example 1.5 for one SMS, are kept in the SMS log. Run `npx prisma migrate deploy` once.
+- Decimal credits, for example 1.5 for one SMS, are kept in the SMS log. Run `npx prisma db push` once.
 - Shopify API version 2026-07.
 - Public pages follow the light or dark setting of the device.
 
