@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Decimal credits, for example 1.5 for one SMS, are kept in the SMS log. Run `npx prisma db push` once.
 - Shopify API version 2026-07.
 - Public pages follow the light or dark setting of the device.
+- The Templates page fits a phone screen and counts SMS parts.
 
 ### Fixed
 - Bug fixes.

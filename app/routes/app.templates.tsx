@@ -116,7 +116,7 @@ function CharCounter({ text }: { text: string }) {
 
   return (
     <s-text>
-      {chars} chars, {pages} page{pages !== 1 ? "s" : ""} ({encoding})
+      {chars} chars, {pages} SMS part{pages !== 1 ? "s" : ""} ({encoding})
     </s-text>
   );
 }
@@ -164,6 +164,7 @@ function TemplateEditor({
             rows={3}
             style={{
               width: "100%",
+              boxSizing: "border-box",
               padding: "8px",
               borderRadius: "4px",
               border: `1px solid ${T.fieldLineSoft}`,
@@ -185,6 +186,7 @@ function TemplateEditor({
             rows={3}
             style={{
               width: "100%",
+              boxSizing: "border-box",
               padding: "8px",
               borderRadius: "4px",
               border: `1px solid ${T.fieldLineSoft}`,
@@ -268,7 +270,7 @@ export default function Templates() {
       ) : (
         <Form method="post">
           <s-section>
-            <div style={{ display: "flex", gap: "0", minHeight: "420px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 0", minHeight: "420px" }}>
               {/* Sidebar */}
               <div
                 style={{
@@ -310,7 +312,7 @@ export default function Templates() {
               </div>
 
               {/* Editor */}
-              <div style={{ flex: 1, paddingLeft: "24px" }}>
+              <div style={{ flex: "1 1 280px", minWidth: 0, paddingLeft: "24px" }}>
                 <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 16px 0" }}>
                   {EVENT_TYPE_LABELS[activeTemplate.eventType] ?? activeTemplate.eventType}
                 </h2>
