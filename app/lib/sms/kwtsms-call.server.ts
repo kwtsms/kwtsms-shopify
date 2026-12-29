@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/sms/kwtsms-call.server.ts
- * CREATED:   2026-11-11 16:33 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      callKwtsms (kwtsms-call.ts) bound to the app database: the login failure rows and the shop's
  *            credentials row.
  * WHY:       Keeps kwtsms-call.ts free of database imports (unit tests use an in-memory store) while every route
@@ -18,7 +15,7 @@ import { callKwtsms, type CredentialMode, type KwtsmsCallDeps } from "./kwtsms-c
 const deps: KwtsmsCallDeps = {
   store: db,
   markUnverified: (shop) => saveCredentials(shop, { credentialsVerified: false }),
-  // 2026-11-11 16:37 +03: fresh read of the flag right before each call, task shopify-review-hotfix
+  // fresh read of the flag right before each call
   isVerified: async (shop) =>
     (await db.gatewayCredentials.findUnique({ where: { shop }, select: { credentialsVerified: true } }))
       ?.credentialsVerified ?? false,

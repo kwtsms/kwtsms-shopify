@@ -18,7 +18,7 @@ export default function HelpPage() {
         <s-box padding="base">
           <s-ordered-list>
             <s-list-item>
-              {/* 2026-11-06 00:45 +03: neutral signup label (was "kwtsms.com"), why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+              {/* neutral signup label (was "kwtsms.com"), why */}
               <strong>Create a kwtSMS account.</strong>{" "}
               If you do not have one yet,{" "}
               <s-link href="https://www.kwtsms.com/signup" target="_blank">
@@ -40,10 +40,10 @@ export default function HelpPage() {
             <s-list-item>
               <strong>Register a Sender ID.</strong> In your
               kwtSMS dashboard, register a Sender ID (up to 11 characters).
-              {/* 2026-11-06 00:50 +03: {" "} added, the JSX comments below joined "SMS." and "See" with no space, why (Shopify review, Boss 00:33), shp-fix-submit */}
+              {/* {" "} added, the JSX comments below joined "SMS." and "See" with no space, why */}
               This is the name recipients will see when they receive your SMS.{" "}
-              {/* 2026-11-06 00:20 +03: link to sender-id-help.html (shows prices and a buy button) replaced by the support page, why (Shopify review 1.2.1), shp-fix-submit */}
-              {/* 2026-11-06 00:45 +03: was www.kwtsms.com/support.html, now the app's own Sender ID page, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+              {/* link to sender-id-help.html (shows prices and a buy button) replaced by the support page (Shopify review 1.2.1) */}
+              {/* was www.kwtsms.com/support.html, now the app's own Sender ID page, why */}
               See{" "}
               <s-link href="https://notify.kwtsms.com/sender-id" target="_blank">
                 Sender ID help
@@ -70,7 +70,7 @@ export default function HelpPage() {
       <s-section>
         <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 12px 0" }}>Frequently Asked Questions</h2>
         <s-box padding="base">
-          {/* 2026-11-06 00:58 +03: FAQ "Where do the SMS credits come from?" removed: no credit wording for App Store review (Boss 00:39), shp-fix-submit */}
+          {/* FAQ "Where do the SMS credits come from?" removed: no credit wording for App Store review */}
 
           <s-paragraph>
             <strong>
@@ -200,7 +200,7 @@ export default function HelpPage() {
               actual balance.
             </s-list-item>
             <s-list-item>
-              {/* 2026-11-06 00:45 +03: "topped up" wording removed, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+              {/* "topped up" wording removed, why */}
               If credentials are correct, the balance shown is the balance
               of your kwtSMS account.
             </s-list-item>
@@ -217,8 +217,8 @@ export default function HelpPage() {
         <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 12px 0" }}>Useful Links</h2>
         <s-box padding="base">
           <s-unordered-list>
-            {/* 2026-11-06 00:20 +03: removed kwtSMS home, FAQ, Sender ID help and best-practices links (pages show prices or buy buttons), added the API documentation, why (Shopify review 1.2.1), shp-fix-submit */}
-            {/* 2026-11-06 00:45 +03: www.kwtsms.com support.html and api-documentation links replaced by the app's own /support and /sender-id pages, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+            {/* removed kwtSMS home, FAQ, Sender ID help and best-practices links (pages show prices or buy buttons), added the API documentation (Shopify review 1.2.1) */}
+            {/* www.kwtsms.com support.html and api-documentation links replaced by the app's own /support and /sender-id pages, why */}
             <s-list-item>
               <s-link href="https://notify.kwtsms.com/support" target="_blank">
                 Support

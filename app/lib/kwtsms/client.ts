@@ -10,16 +10,26 @@ import type {
 import { mapError } from "./errors";
 import { normalize } from "./phone";
 import { cleanMessage } from "./message";
-// 2026-11-05 14:59 +03: app version for the User-Agent, read from package.json (one source), #939
+// app version for the User-Agent, read from package.json (one source)
 import { version as APP_VERSION } from "../../../package.json";
 
 const API_BASE = "https://www.kwtsms.com/API";
-// 2026-11-05 14:59 +03: sent on every API call so kwtSMS can count accounts per integration
-// (name and version only, no personal data), #939
+// sent on every API call so kwtSMS can count accounts per integration
+// (name and version only, no personal data)
 export const USER_AGENT = `kwtsms-shopify/${APP_VERSION}`;
 const TIMEOUT_MS = 10_000;
 const BATCH_SIZE = 200;
 const BATCH_DELAY_MS = 500;
+
+// The send may or may not have reached kwtSMS, so it is neither sent nor safe to repeat.
+const UNCONFIRMED = {
+  code: "UNCONFIRMED",
+  description: "The send could not be confirmed. Check the SMS Logs or your kwtSMS account before sending again.",
+  action: "Check the SMS Logs or your kwtSMS account before sending again",
+};
+
+// Errors raised before a connection exists: nothing can have been sent.
+const NOT_CONNECTED = ["ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ENETUNREACH", "EHOSTUNREACH", "UND_ERR_CONNECT_TIMEOUT"];
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -177,6 +187,7 @@ export class KwtSmsClient {
   private async _post<T>(endpoint: string, body: Record<string, unknown>): Promise<Result<T>> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const isSend = endpoint === "/send/";
 
     try {
       const response = await fetch(`${API_BASE}${endpoint}`, {
@@ -184,7 +195,7 @@ export class KwtSmsClient {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          "User-Agent": USER_AGENT, // 2026-11-05 14:59 +03: identify the integration, #939
+          "User-Agent": USER_AGENT, // identify the integration
         },
         body: JSON.stringify({
           username: this.username,
@@ -192,27 +203,39 @@ export class KwtSmsClient {
           ...body,
         }),
         signal: controller.signal,
+        // A followed 307/308 would post the login and the message again.
+        redirect: "manual",
       });
 
-      const data = await response.json();
+      const redirected = response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400);
+      const data = redirected ? null : await response.json();
 
-      if (data.result === "OK") {
+      if (data?.result === "OK" && (!isSend || response.ok)) {
         return { ok: true, data: data as T };
       }
 
-      if (data.result === "ERROR" && data.code) {
+      if (data?.result === "ERROR" && data.code && (!isSend || /^ERR\d{3}$/.test(data.code))) {
         return { ok: false, error: mapError(data.code) };
+      }
+
+      if (isSend) {
+        return { ok: false, error: UNCONFIRMED };
       }
 
       return {
         ok: false,
         error: {
           code: "UNKNOWN",
-          description: data.description ?? "Unknown API response",
+          description: data?.description ?? "Unknown API response",
           action: "Check API response format",
         },
       };
     } catch (err) {
+      const cause = (err as { cause?: { code?: string } })?.cause?.code ?? "";
+      if (isSend && !NOT_CONNECTED.includes(cause)) {
+        return { ok: false, error: UNCONFIRMED };
+      }
+
       if (err instanceof DOMException && err.name === "AbortError") {
         return {
           ok: false,

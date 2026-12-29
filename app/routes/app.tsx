@@ -18,6 +18,8 @@ import { getCredentials } from "../lib/db/credentials";
 import { seedDefaultTemplates } from "../lib/db/templates";
 import { syncShopIfStale } from "../lib/jobs/sync";
 import { getTodaySentCount } from "../lib/db/logs";
+// colour tokens
+import { ADMIN_TOKENS_CSS, T } from "../lib/admin-theme";
 
 export interface AppStatus {
   smsEnabled: boolean;
@@ -56,12 +58,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 function StatusBar({ status }: { status: AppStatus }) {
-  const green = "#e3f1df";
-  const greenDot = "#108043";
-  const red = "#fce4e4";
-  const redDot = "#d72c0d";
-  const gray = "#edeeef";
-  const grayDot = "#8c9196";
+  // tokens instead of literals
+  const green = T.pillOkBg;
+  const greenDot = T.pillOkDot;
+  const red = T.pillBadBg;
+  const redDot = T.danger;
+  const gray = T.pillNeutralBg;
+  const grayDot = T.pillNeutralDot;
 
   const pillStyle = (bg: string): React.CSSProperties => ({
     display: "inline-flex",
@@ -71,7 +74,7 @@ function StatusBar({ status }: { status: AppStatus }) {
     backgroundColor: bg,
     fontSize: 13,
     fontWeight: 600,
-    color: "#202223",
+    color: T.ink,
     whiteSpace: "nowrap",
   });
 
@@ -86,7 +89,7 @@ function StatusBar({ status }: { status: AppStatus }) {
   });
 
   const labelStyle: React.CSSProperties = {
-    color: "#6d7175",
+    color: T.inkSoft,
     fontWeight: 500,
     marginRight: 4,
   };
@@ -98,8 +101,8 @@ function StatusBar({ status }: { status: AppStatus }) {
         alignItems: "center",
         flexWrap: "wrap",
         padding: "8px 16px",
-        backgroundColor: "#f6f6f7",
-        borderBottom: "1px solid #e1e3e5",
+        backgroundColor: T.surfaceAlt,
+        borderBottom: `1px solid ${T.line}`,
         fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         gap: "6px",
       }}
@@ -169,11 +172,11 @@ function StatusBar({ status }: { status: AppStatus }) {
           marginLeft: "auto",
           fontSize: 12,
           fontWeight: 500,
-          color: "#6d7175",
+          color: T.inkSoft,
           textDecoration: "none",
         }}
       >
-        {/* 2026-11-06 00:45 +03: neutral login label (was "kwtSMS Dashboard"), why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+        {/* neutral login label (was "kwtSMS Dashboard"), why */}
         Log in to kwtSMS ↗
       </a>
     </div>
@@ -185,6 +188,8 @@ export default function App() {
 
   return (
     <AppProvider embedded apiKey={apiKey}>
+      {/* defines the --kwt-* light tokens */}
+      <style>{ADMIN_TOKENS_CSS}</style>
       <s-app-nav>
         <s-link href="/app">Settings</s-link>
         <s-link href="/app/gateway">Gateway</s-link>

@@ -1,9 +1,9 @@
-// 2026-11-06 00:38 +03: nav, title and footer moved to the shared PublicShell (footer: /support, /sender-id, /privacy only), why (Shopify review, Boss 00:33), shp-fix-submit
+// nav, title and footer moved to the shared PublicShell (footer: /support, /sender-id, /privacy only), why
 import { PublicShell, SUPPORT_EMAIL } from "../components/PublicShell";
 
 export default function Privacy() {
   return (
-    // 2026-11-06 00:20 +03: date bumped, retention, uninstall and data request text now match the code, why (Shopify review 1.1.4), shp-fix-submit
+    // date bumped, retention, uninstall and data request text now match the code (Shopify review 1.1.4)
     <PublicShell title="Privacy Policy" updated="November 6, 2026">
       <h2>1. Introduction</h2>
       <p>
@@ -63,7 +63,7 @@ export default function Privacy() {
       </p>
 
       <h2>4. Third-Party Data Sharing</h2>
-      {/* 2026-11-06 00:40 +03: link to the www.kwtsms.com home page removed, plain text only, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+      {/* link to the www.kwtsms.com home page removed, plain text only, why */}
       <p>
         To deliver SMS messages, customer phone numbers and message content are
         transmitted to the <strong>kwtSMS gateway</strong> (kwtsms.com), which
@@ -100,8 +100,8 @@ export default function Privacy() {
 
       <h2>6. Data Retention</h2>
       <ul>
-        {/* 2026-11-06 00:20 +03: 90-day purge now runs in the daily sync (lib/db/retention.ts), why (Shopify review 1.1.4), shp-fix-submit */}
-        {/* 2026-11-06 00:40 +03: names the real control (Delete All Logs on the Logs page, app.logs.tsx), why (Shopify review, Boss 00:33), shp-fix-submit */}
+        {/* 90-day purge now runs in the daily sync (lib/db/retention.ts) (Shopify review 1.1.4) */}
+        {/* names the real control (Delete All Logs on the Logs page, app.logs.tsx), why */}
         <li>
           <strong>SMS logs</strong> in the App are deleted automatically after
           90 days. The store owner can delete them at any time on the
@@ -115,7 +115,7 @@ export default function Privacy() {
           <strong>kwtSMS credentials</strong> are deleted immediately when you
           disconnect your gateway account or uninstall the App.
         </li>
-        {/* 2026-11-06 00:20 +03: was "all your data is permanently deleted" on uninstall; credentials go at once, the rest on shop/redact 48 h later, why (Shopify review 1.1.4), shp-fix-submit */}
+        {/* was "all your data is permanently deleted" on uninstall; credentials go at once, the rest on shop/redact 48 h later (Shopify review 1.1.4) */}
         <li>
           When you uninstall the App, your kwtSMS credentials are deleted at
           once. Your settings, templates, and logs are permanently deleted
@@ -129,12 +129,12 @@ export default function Privacy() {
         The App implements all three mandatory Shopify GDPR/privacy webhooks:
       </p>
       <ul>
-        {/* 2026-11-06 00:20 +03: was "we provide all SMS logs"; the webhook only records the request, data goes to the merchant on request, why (Shopify review 1.1.4), shp-fix-submit */}
+        {/* was "we provide all SMS logs"; the webhook only records the request, data goes to the merchant on request (Shopify review 1.1.4) */}
         <li>
           <strong>Customer data request</strong>: when a customer requests
           their data through Shopify, we record the request. On the store
           owner&apos;s request through{" "}
-          {/* 2026-11-06 00:40 +03: was www.kwtsms.com/support.html, now the app's own /support page, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+          {/* was www.kwtsms.com/support.html, now the app's own /support page, why */}
           <a href="/support">kwtSMS for Shopify support</a>{" "}
           we provide a copy of all SMS logs associated with that phone number.
         </li>
@@ -161,7 +161,7 @@ export default function Privacy() {
           <strong>Correction</strong>: request correction of inaccurate data.
         </li>
         <li>
-          {/* 2026-11-06 00:20 +03: was "Uninstalling the App automatically triggers full data deletion", now the real timing, why (Shopify review 1.1.4), shp-fix-submit */}
+          {/* was "Uninstalling the App automatically triggers full data deletion", now the real timing (Shopify review 1.1.4) */}
           <strong>Deletion</strong>: request permanent deletion of your data.
           Uninstalling the App deletes your kwtSMS credentials at once and
           all other data 48 hours later.
@@ -191,7 +191,7 @@ export default function Privacy() {
         For privacy-related inquiries, data requests, or questions about this
         policy:
       </p>
-      {/* 2026-11-06 00:40 +03: was two links to www.kwtsms.com/#contact, now the support e-mail and /support, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+      {/* was two links to www.kwtsms.com/#contact, now the support e-mail and /support, why */}
       <ul>
         <li>
           E-mail:{" "}

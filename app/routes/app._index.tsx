@@ -84,13 +84,13 @@ export default function SettingsPage() {
       <div style={{ marginTop: "16px" }} />
       <s-section>
         <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 12px 0" }}>Welcome to kwtSMS</h2>
-        {/* 2026-11-05 18:27 +03: removed "free API testing, non-expiring credits, competitive flat-rate pricing", "free account" and "payment" wording (Shopify 1.2.1 pause); now points to the merchant's kwtSMS account and signup, shp-strip-prices */}
+        {/* removed "free API testing, non-expiring credits, competitive flat-rate pricing", "free account" and "payment" wording (Shopify 1.2.1 pause); now points to the merchant's kwtSMS account and signup */}
         <s-paragraph>
           kwtSMS is a Kuwait-based SMS gateway trusted by businesses to deliver
           messages across Kuwait (Zain, Ooredoo, STC, Virgin) and internationally,
           with private Sender IDs and Arabic and English messages. This app uses
           your kwtSMS account. No account yet?{" "}
-          {/* 2026-11-06 00:45 +03: neutral signup label, why (Shopify review 1.2.1, Boss 00:33), shp-fix-submit */}
+          {/* neutral signup label, why */}
           <s-link href="https://www.kwtsms.com/signup" target="_blank">
             Create a kwtSMS account
           </s-link>
@@ -138,8 +138,8 @@ export default function SettingsPage() {
             onChange={() => setTestMode(!testMode)}
           />
           <s-paragraph>
-            {/* 2026-10-22 15:36 +03: corrected, test messages hold credits until deleted from the Sending Queue. */}
-            {/* 2026-11-06 00:58 +03: neutral test-mode text, no credit wording (Shopify 1.2.1, Boss 00:39), shp-fix-submit */}
+            {/* corrected, test messages hold credits until deleted from the Sending Queue. */}
+            {/* neutral test-mode text, no credit wording */}
             When enabled, SMS messages are accepted by kwtSMS but not delivered to handsets.
           </s-paragraph>
         </s-section>

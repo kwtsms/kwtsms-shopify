@@ -5,6 +5,8 @@ import { authenticate } from "../shopify.server";
 import { getTemplates, saveTemplate } from "../lib/db/templates";
 import { TEMPLATE_ORDER } from "../lib/sms/templates";
 import { countPages } from "../lib/kwtsms/message";
+// colour tokens
+import { T } from "../lib/admin-theme";
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
   order_created: "Order Created",
@@ -114,7 +116,7 @@ function CharCounter({ text }: { text: string }) {
 
   return (
     <s-text>
-      {chars} chars, {pages} page{pages !== 1 ? "s" : ""} ({encoding})
+      {chars} chars, {pages} SMS part{pages !== 1 ? "s" : ""} ({encoding})
     </s-text>
   );
 }
@@ -140,11 +142,11 @@ function TemplateEditor({
                 key={p}
                 style={{
                   padding: "2px 8px",
-                  background: "#f6f6f7",
-                  border: "1px solid #e1e3e5",
+                  background: T.surfaceAlt,
+                  border: `1px solid ${T.line}`,
                   borderRadius: "4px",
                   fontSize: "13px",
-                  color: "#202223",
+                  color: T.ink,
                 }}
               >
                 {`{${p}}`}
@@ -162,9 +164,10 @@ function TemplateEditor({
             rows={3}
             style={{
               width: "100%",
+              boxSizing: "border-box",
               padding: "8px",
               borderRadius: "4px",
-              border: "1px solid #ccc",
+              border: `1px solid ${T.fieldLineSoft}`,
               fontFamily: "inherit",
               fontSize: "14px",
               resize: "vertical",
@@ -183,9 +186,10 @@ function TemplateEditor({
             rows={3}
             style={{
               width: "100%",
+              boxSizing: "border-box",
               padding: "8px",
               borderRadius: "4px",
-              border: "1px solid #ccc",
+              border: `1px solid ${T.fieldLineSoft}`,
               fontFamily: "inherit",
               fontSize: "14px",
               resize: "vertical",
@@ -266,13 +270,13 @@ export default function Templates() {
       ) : (
         <Form method="post">
           <s-section>
-            <div style={{ display: "flex", gap: "0", minHeight: "420px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 0", minHeight: "420px" }}>
               {/* Sidebar */}
               <div
                 style={{
                   width: "220px",
                   flexShrink: 0,
-                  borderRight: "1px solid #e1e3e5",
+                  borderRight: `1px solid ${T.line}`,
                   paddingRight: "0",
                 }}
               >
@@ -291,13 +295,13 @@ export default function Templates() {
                         width: "100%",
                         padding: "10px 14px",
                         border: "none",
-                        borderRight: isActive ? "3px solid #008060" : "3px solid transparent",
-                        background: isActive ? "#f1f8f5" : "transparent",
+                        borderRight: isActive ? `3px solid ${T.sel}` : "3px solid transparent",
+                        background: isActive ? T.selBg : "transparent",
                         cursor: "pointer",
                         textAlign: "left",
                         fontSize: "13px",
                         fontWeight: isActive ? 600 : 400,
-                        color: isActive ? "#004c3f" : "#202223",
+                        color: isActive ? T.selInk : T.ink,
                         lineHeight: "1.3",
                       }}
                     >
@@ -308,7 +312,7 @@ export default function Templates() {
               </div>
 
               {/* Editor */}
-              <div style={{ flex: 1, paddingLeft: "24px" }}>
+              <div style={{ flex: "1 1 280px", minWidth: 0, paddingLeft: "24px" }}>
                 <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 16px 0" }}>
                   {EVENT_TYPE_LABELS[activeTemplate.eventType] ?? activeTemplate.eventType}
                 </h2>

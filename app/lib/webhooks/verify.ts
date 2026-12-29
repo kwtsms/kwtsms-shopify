@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/webhooks/verify.ts
- * CREATED:   2026-11-18 10:37 +03
- * TASK:      #1504 (Shopify review: 500 on app/uninstalled and shop/redact)
- * AUTHOR:    kwtSMS integration
  * WHAT:      authenticateWebhookNoRefresh(): runs authenticate.webhook; if it throws the library's bare 500 Response
  *            (offline token expired and the refresh failed, which always happens after an uninstall), it checks the
  *            webhook HMAC itself and returns shop, topic and payload without a session.
@@ -50,9 +47,9 @@ export async function authenticateWebhookNoRefresh(
   try {
     return await authenticateWebhook(request);
   } catch (err) {
-    // 2026-11-18 10:40 +03: falls through on the library's bare 500 (failed token refresh) and on thrown Errors
+    // falls through on the library's bare 500 (failed token refresh) and on thrown Errors
     // (refresh refused as InvalidJwtError / invalid_subject_token, session storage down); its 401/400/405 are
-    // rethrown, task #1504
+    // rethrown
     if (err instanceof Response && err.status < 500) throw err;
     const rawBody = await copy.text();
     if (!validHmac(rawBody, copy.headers.get("x-shopify-hmac-sha256"), secret)) {

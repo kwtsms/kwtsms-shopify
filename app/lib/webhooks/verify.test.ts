@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/webhooks/verify.test.ts
- * CREATED:   2026-11-18 10:37 +03
- * TASK:      #1504
- * AUTHOR:    kwtSMS integration
  * WHAT:      Unit tests for verify.ts: a valid webhook still gets through when authenticate.webhook throws the
  *            token-refresh 500; a bad HMAC gets 401; other errors are not hidden.
  * WHY:       Proves privacy webhooks answer 200 after an uninstall with an expired offline token.
@@ -61,7 +58,7 @@ test("library 401 is passed on unchanged", async () => {
   );
 });
 
-// 2026-11-18 10:40 +03: a thrown Error (refresh refused, storage down) also falls back to the local HMAC check, #1504
+// a thrown Error (refresh refused, storage down) also falls back to the local HMAC check
 test("thrown Error with a valid HMAC falls back; with a bad HMAC is 401", async () => {
   const boom = async (r: Request) => { await r.text(); throw new Error("invalid_subject_token"); };
   const w = await authenticateWebhookNoRefresh(req(good), boom, HMAC_KEY);

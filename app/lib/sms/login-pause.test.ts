@@ -1,10 +1,7 @@
 /*
  * FILE:      app/lib/sms/login-pause.test.ts
- * CREATED:   2026-11-11 16:36 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      Unit tests for login-pause.ts and kwtsms-call.ts: 3 failed logins in 60 s across shops pause new logins
- *            for every shop (saved logins too, 2026-11-11 16:50 +03 Onyx F6), the pause ends after 5 minutes, a rolling
+ *            for every shop, the pause ends after 5 minutes, a rolling
  *            window (not a fixed one) is used, and only failures are counted.
  * WHY:       Proves the app stops trying new kwtSMS logins after repeated failures from any shop.
  * USAGE:     npm test   (node --test, built-in type stripping, no extra dependency). In-memory store, mock calls,
@@ -48,7 +45,7 @@ function memoryStore() {
 
 function deps(store: LoginFailureStore) {
   const unverified: string[] = [];
-  // 2026-11-11 16:37 +03: isVerified added (re-read before each call): a shop is verified until marked, task shopify-review-hotfix
+  // isVerified added (re-read before each call): a shop is verified until marked
   const d: KwtsmsCallDeps = {
     store,
     markUnverified: async (shop) => { unverified.push(shop); },
@@ -114,7 +111,7 @@ test("callKwtsms: new logins are refused while paused, without any API call", as
   assert.ok(!r.ok && r.error.code === LOGIN_PAUSED_CODE && r.error.description === LOGIN_PAUSED_MESSAGE);
 });
 
-// 2026-11-11 16:49 +03: saved logins are paused too (many shops failing at once), task shopify-review-hotfix
+// saved logins are paused too (many shops failing at once)
 test("callKwtsms: while paused, saved logins make no API call either", async () => {
   const { store } = memoryStore();
   const { d } = deps(store);

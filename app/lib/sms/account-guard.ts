@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/sms/account-guard.ts
- * CREATED:   2026-11-11 16:06 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      Rules that keep the app from repeating kwtSMS calls that cannot succeed: which API errors mean the
  *            login or account is not usable, when a stale balance sync is due, the account data sync in order
  *            (stops after the first login or account error), and a per-shop limit on Gateway login attempts.
@@ -14,7 +11,7 @@
  */
 import type { Result, BalanceResponse, SenderIdResponse, CoverageResponse } from "../kwtsms/types";
 
-// Codes from https://www.kwtsms.com/api-documentation.html (read 2026-11-11) that apply to ALL calls and mean the
+// Codes from https://www.kwtsms.com/api-documentation.html (read ) that apply to ALL calls and mean the
 // login or the account cannot be used until the merchant changes something: API off (ERR001), wrong username or
 // password (ERR003), no API access (ERR004), account blocked (ERR005), IP not in the API allowed list (ERR024),
 // proxy or VPN address refused (ERR034).

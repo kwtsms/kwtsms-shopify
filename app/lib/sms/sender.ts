@@ -1,16 +1,16 @@
 import { KwtSmsClient, normalize, cleanMessage, countPages } from "../kwtsms";
-// 2026-11-11 16:36 +03: saveCredentials no longer used here (kwtsmsCall marks the login unverified), task shopify-review-hotfix
+// saveCredentials no longer used here (kwtsmsCall marks the login unverified)
 import { getCredentials } from "../db/credentials";
 import { getSetting } from "../db/settings";
 import { getTemplate } from "../db/templates";
 import { createLog } from "../db/logs";
 import { renderTemplate, type TemplateData } from "./templates";
 import { updateBalanceFromResponse, syncBalance } from "./balance";
-// 2026-11-11 16:06 +03: stop retrying a login that failed, task shopify-review-hotfix
+// stop retrying a login that failed
 import { isAccountError, isSyncDue } from "./account-guard";
-// 2026-11-11 16:36 +03: every kwtSMS call goes through kwtsmsCall (pause on logins after repeated failures), task shopify-review-hotfix
+// every kwtSMS call goes through kwtsmsCall (pause on logins after repeated failures)
 import { kwtsmsCall } from "./kwtsms-call.server";
-// 2026-11-11 16:37 +03: code of a call refused because the login was marked unverified, task shopify-review-hotfix
+// code of a call refused because the login was marked unverified
 import { NOT_CONNECTED_CODE } from "./kwtsms-call";
 
 export interface SendResult {
@@ -36,8 +36,11 @@ export async function send(params: {
   senderId?: string;
   testMode?: boolean;
   recipientType?: string;
+  /** Shopify customer the SMS is about, so a privacy request can find it */
+  customerId?: number;
 }): Promise<SendResult> {
   const { shop, message, eventType } = params;
+  const customerId = params.customerId ? String(params.customerId) : undefined;
 
   // ── Global toggles ──
   const smsEnabled = await getSetting(shop, "sms_enabled");
@@ -81,7 +84,7 @@ export async function send(params: {
       ? `Invalid phone number: ${invalid[0]}`
       : "No phone number provided";
     await createLog({
-      shop, eventType, phone: rawPhones[0] ?? "",
+      shop, eventType, customerId, phone: rawPhones[0] ?? "",
       recipientType, message, senderId,
       status: "failed", errorCode: "PHONE_INVALID", errorDescription: errorMsg,
     });
@@ -96,7 +99,7 @@ export async function send(params: {
     );
     if (uncovered.length === normalized.length) {
       await createLog({
-        shop, eventType, phone: normalized[0],
+        shop, eventType, customerId, phone: normalized[0],
         recipientType, message, senderId,
         status: "skipped", errorCode: "NO_COVERAGE",
         errorDescription: "No numbers in coverage area",
@@ -112,17 +115,17 @@ export async function send(params: {
   }
 
   // ── Sync balance if stale (>24 hours) ──
-  // 2026-11-11 16:06 +03: was "older than 24 h" only, so a failing sync ran again on every send; now also at most once an hour, and a
-  // login or account error stops the send (syncBalance marks the login unverified), task shopify-review-hotfix
+  // was "older than 24 h" only, so a failing sync ran again on every send; now also at most once an hour, and a
+  // login or account error stops the send (syncBalance marks the login unverified)
   let availableBalance = creds.balanceAvailable;
   if (isSyncDue(Date.now(), creds.balanceUpdatedAt, creds.syncAttemptedAt)) {
     const synced = await syncBalance(shop);
     if (synced.ok) {
       availableBalance = synced.data.available;
-    // 2026-11-11 16:37 +03: also stop when the call was refused because an earlier queued call marked the login unverified, task shopify-review-hotfix
+    // also stop when the call was refused because an earlier queued call marked the login unverified
     } else if (isAccountError(synced.error.code) || synced.error.code === NOT_CONNECTED_CODE) {
       await createLog({
-        shop, eventType, phone: normalized.join(","),
+        shop, eventType, customerId, phone: normalized.join(","),
         recipientType, message, senderId,
         status: "failed",
         errorCode: synced.error.code,
@@ -134,10 +137,10 @@ export async function send(params: {
   }
 
   // ── Balance check (once, before sending) ──
-  // 2026-11-05 18:27 +03: text was "Insufficient SMS credits. Recharge at kwtsms.com"; no recharge call to action (Shopify 1.2.1 pause), shp-strip-prices
+  // text was "Insufficient SMS credits. Recharge at kwtsms.com"; no recharge call to action (Shopify 1.2.1 pause)
   if (availableBalance <= 0) {
     await createLog({
-      shop, eventType, phone: normalized.join(","),
+      shop, eventType, customerId, phone: normalized.join(","),
       recipientType, message, senderId,
       status: "failed", errorCode: "ZERO_BALANCE",
       errorDescription: "Your kwtSMS account balance is too low to send this message.",
@@ -160,7 +163,7 @@ export async function send(params: {
   if (pageInfo.pages > MAX_PAGES) {
     const maxChars = pageInfo.isUnicode ? 67 * MAX_PAGES : 153 * MAX_PAGES;
     await createLog({
-      shop, eventType, phone: normalized.join(","),
+      shop, eventType, customerId, phone: normalized.join(","),
       recipientType, message: cleanedMessage, senderId,
       status: "failed", errorCode: "MSG_TOO_LONG",
       errorDescription: `Message is ${pageInfo.pages} pages (max ${MAX_PAGES}). ${pageInfo.chars} chars, limit ~${maxChars}`,
@@ -169,8 +172,8 @@ export async function send(params: {
   }
 
   // ── Send ──
-  // 2026-11-11 16:36 +03: via kwtsmsCall: a login or account error marks the login unverified and counts towards the pause on
-  // logins after repeated failures, task shopify-review-hotfix
+  // via kwtsmsCall: a login or account error marks the login unverified and counts towards the pause on
+  // logins after repeated failures
   const result = await kwtsmsCall(shop, "saved", () => client.send(normalized, cleanedMessage, {
     senderId,
     test: testMode,
@@ -178,7 +181,7 @@ export async function send(params: {
 
   if (result.ok) {
     await createLog({
-      shop, eventType, phone: normalized.join(","),
+      shop, eventType, customerId, phone: normalized.join(","),
       recipientType, message: cleanedMessage, senderId,
       status: "sent",
       msgId: result.data["msg-id"],
@@ -199,10 +202,10 @@ export async function send(params: {
   }
 
   // ── Failed ──
-  // 2026-11-11 16:36 +03: the login is marked unverified on a login or account error inside kwtsmsCall (was here), task shopify-review-hotfix
+  // the login is marked unverified on a login or account error inside kwtsmsCall (was here)
 
   await createLog({
-    shop, eventType, phone: normalized.join(","),
+    shop, eventType, customerId, phone: normalized.join(","),
     recipientType, message: cleanedMessage, senderId,
     status: "failed",
     errorCode: result.error.code,
@@ -225,10 +228,11 @@ export async function sendNotification(params: {
   shop: string;
   eventType: string;
   phone: string;
+  customerId?: number;
   locale?: string;
   templateData: TemplateData;
 }): Promise<SendResult> {
-  const { shop, eventType, phone, locale, templateData } = params;
+  const { shop, eventType, phone, customerId, locale, templateData } = params;
 
   // Check if this event type is enabled
   const eventKey = `notify_${eventType}`;
@@ -254,14 +258,14 @@ export async function sendNotification(params: {
 
   // Send to customer
   if (recipientType === "customer" || recipientType === "both") {
-    results.push(await send({ shop, phone, message, eventType, recipientType: "customer" }));
+    results.push(await send({ shop, phone, message, eventType, recipientType: "customer", customerId }));
   }
 
   // Send to admin
   if (recipientType === "admin" || recipientType === "both") {
     const adminPhone = await getSetting(shop, "admin_phone");
     if (adminPhone) {
-      results.push(await send({ shop, phone: adminPhone, message, eventType, recipientType: "admin" }));
+      results.push(await send({ shop, phone: adminPhone, message, eventType, recipientType: "admin", customerId }));
     }
   }
 

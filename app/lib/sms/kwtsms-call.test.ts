@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/sms/kwtsms-call.test.ts
- * CREATED:   2026-11-11 16:38 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      Unit tests for the one-request-at-a-time-per-shop queue in kwtsms-call.ts: 10 sends at the same moment
  *            whose first call fails the login make exactly 1 API call; other shops are not held up; a failing
  *            task does not stop the queue.

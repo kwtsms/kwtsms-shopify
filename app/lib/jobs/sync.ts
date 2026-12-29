@@ -1,15 +1,15 @@
 import { KwtSmsClient } from "../kwtsms";
 import db from "../../db.server";
 import { saveCredentials } from "../db/credentials";
-// 2026-11-06 00:20 +03: 90-day SMS log purge, runs at most daily, why (Shopify review 1.1.4), shp-fix-submit
+// 90-day SMS log purge, runs at most daily (Shopify review 1.1.4)
 import { purgeOldLogsIfDue } from "../db/retention";
-// 2026-11-11 16:06 +03: sync in order and stop after a login or account error, retry a failed sync at most once an hour, task shopify-review-hotfix
+// sync in order and stop after a login or account error, retry a failed sync at most once an hour
 import { isSyncDue, syncAccount } from "../sms/account-guard";
-// 2026-11-11 16:36 +03: pause on logins after repeated failures, shared by every path, task shopify-review-hotfix
+// pause on logins after repeated failures, shared by every path
 import { kwtsmsCall } from "../sms/kwtsms-call.server";
 
 export async function syncShopIfStale(shop: string): Promise<void> {
-  // 2026-11-06 00:20 +03: purge logs older than 90 days before the credentials check, so shops without a gateway are covered too, why (Shopify review 1.1.4), shp-fix-submit
+  // purge logs older than 90 days before the credentials check, so shops without a gateway are covered too (Shopify review 1.1.4)
   purgeOldLogsIfDue(db).catch((err) => {
     console.error("[retention] Purge failed:", err);
   });
@@ -19,7 +19,7 @@ export async function syncShopIfStale(shop: string): Promise<void> {
     return;
   }
 
-  // 2026-11-11 16:06 +03: was "older than 24 h" only; a failed sync now waits an hour before the next try, task shopify-review-hotfix
+  // was "older than 24 h" only; a failed sync now waits an hour before the next try
   if (!isSyncDue(Date.now(), creds.balanceUpdatedAt, creds.syncAttemptedAt)) {
     return;
   }
@@ -31,16 +31,16 @@ export async function syncShopIfStale(shop: string): Promise<void> {
   });
 }
 
-// 2026-11-11 16:06 +03: was three calls at once (balance, sender IDs, coverage) that all failed together on a wrong login, and the
-// failure was never recorded; now one call at a time via syncAccount, which stops and marks the login unverified, task shopify-review-hotfix
+// was three calls at once (balance, sender IDs, coverage) that all failed together on a wrong login, and the
+// failure was never recorded; now one call at a time via syncAccount, which stops and marks the login unverified
 async function syncShop(
   shop: string,
   username: string,
   password: string,
 ): Promise<void> {
   const client = new KwtSmsClient({ username, password });
-  // 2026-11-11 16:36 +03: each call goes through kwtsmsCall, which counts a failed login towards the pause on logins after
-  // repeated failures and marks the login unverified itself (so markUnverified here has nothing left to do), task shopify-review-hotfix
+  // each call goes through kwtsmsCall, which counts a failed login towards the pause on logins after
+  // repeated failures and marks the login unverified itself (so markUnverified here has nothing left to do)
   const counted = {
     balance: () => kwtsmsCall(shop, "saved", () => client.balance()),
     senderIds: () => kwtsmsCall(shop, "saved", () => client.senderIds()),

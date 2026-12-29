@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/db/retention.test.ts
- * CREATED:   2026-11-06 00:20 +03
- * TASK:      shp-fix-submit
- * AUTHOR:    kwtSMS integration
  * WHAT:      Unit test for the 90-day SMS log purge (retention.ts).
  * WHY:       Proves the retention promise on the privacy page holds (Shopify review 1.1.4).
  * USAGE:     npm test   (node --test, built-in type stripping, no extra dependency)

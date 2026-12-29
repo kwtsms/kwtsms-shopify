@@ -1,8 +1,5 @@
 /*
  * FILE:      app/lib/sms/login-pause.ts
- * CREATED:   2026-11-11 16:33 +03
- * TASK:      shopify-review-hotfix
- * AUTHOR:    kwtSMS integration
  * WHAT:      One app-wide pause on kwtSMS logins after repeated failures. Every failed kwtSMS login or account
  *            error (any shop, any path) is stored as a row in the KwtsmsLoginFailure table. When 3 failures fall
  *            inside any 60 s, logins with new or unverified credentials are paused for 5 minutes, for every shop.
